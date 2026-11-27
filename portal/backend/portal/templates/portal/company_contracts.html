@@ -1,0 +1,32 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Договоры{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Договоры о практической подготовке</h1><div class="muted">{{ sup.organization }}</div></div></div>
+<div class="card table-wrap">
+  {% if contracts %}
+  <table class="list">
+    <tr><th>Номер</th><th>Дата</th><th>Срок действия</th><th>Статус</th><th>Подписанный экземпляр</th></tr>
+    {% for c in contracts %}
+    <tr>
+      <td><strong>{{ c.number|default:"-" }}</strong></td>
+      <td>{{ c.date|date:"d.m.Y"|default:"-" }}</td>
+      <td>{{ c.start_date|date:"d.m.Y" }} - {{ c.end_date|date:"d.m.Y" }}</td>
+      <td><span class="badge {{ c.status|badge }}">{{ c.get_status_display }}</span></td>
+      <td>
+        {% if c.scan %}<div class="small">Загружен {{ c.scan_uploaded_at|date:"d.m.Y H:i" }}: {{ c.scan_name }}</div>{% endif %}
+        {% if c.status == "signing" %}
+        <form method="post" enctype="multipart/form-data" class="actions" style="margin-top:.4rem">{% csrf_token %}
+          <input type="hidden" name="contract" value="{{ c.pk }}">
+          <input type="file" name="scan" accept=".pdf,.jpg,.jpeg,.png" required>
+          <button class="btn small" type="submit">{% if c.scan %}Заменить скан{% else %}Загрузить скан{% endif %}</button>
+        </form>
+        {% if c.scan %}<div class="hint">Ожидает подтверждения кафедрой</div>{% endif %}
+        {% elif not c.scan %}<span class="muted small">не требуется</span>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<div class="empty">Договоров с предприятием пока нет.</div>{% endif %}
+</div>
+<p class="hint">Договор, ожидающий подписи, кафедра формирует в учётной системе. Распечатайте его, подпишите, поставьте печать и загрузите скан - договор вступит в силу после проверки кафедрой.</p>
+{% endblock %}

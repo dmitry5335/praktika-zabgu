@@ -1,0 +1,30 @@
+{% extends "portal/base.html" %}
+{% block title %}Дневник - {{ a.student.full_name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a class="small" href="{% url 'company_home' %}">&larr; мои практиканты</a>
+  <h1>Дневник практики</h1><div class="muted">{{ a.student.full_name }}, группа {{ a.student.group }} · {{ a.place.title }}</div></div>
+  <span class="badge {% if pending %}warn{% else %}ok{% endif %}">ожидают подтверждения: {{ pending }}</span></div>
+<form method="post" class="card table-wrap">{% csrf_token %}
+  {% if entries %}
+  <table class="list">
+    <tr><th style="width:40px"><input type="checkbox" id="all" title="отметить все"></th><th>Дата</th><th>Выполненные работы</th><th>Статус</th></tr>
+    {% for e in entries %}
+    <tr>
+      <td>{% if not e.confirmed %}<input type="checkbox" name="confirm" value="{{ e.pk }}" class="cb">{% endif %}</td>
+      <td style="white-space:nowrap">{{ e.date|date:"d.m.Y" }}</td>
+      <td class="pre">{{ e.text }}</td>
+      <td>{% if e.confirmed %}<span class="badge ok">подтверждено {{ e.confirmed_at|date:"d.m.Y" }}</span>{% else %}<span class="badge">не подтверждено</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  <div class="actions" style="margin-top:1rem"><button class="btn" type="submit" {% if not pending %}disabled{% endif %}>Подтвердить отмеченные</button>
+    <a class="btn secondary" href="{% url 'company_review' a.ext_id %}">Написать отзыв</a></div>
+  {% else %}<div class="empty">Студент ещё не заполнял дневник.</div>{% endif %}
+</form>
+<script>
+  var all = document.getElementById('all');
+  if (all) all.addEventListener('change', function () {
+    document.querySelectorAll('.cb').forEach(function (c) { c.checked = all.checked; });
+  });
+</script>
+{% endblock %}

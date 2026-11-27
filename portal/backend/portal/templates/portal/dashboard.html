@@ -1,0 +1,68 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Моя практика{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Моя практика</h1>
+    <div class="muted">{{ student.full_name }} · группа {{ student.group }}{% if student.record_book %} · зачётка {{ student.record_book }}{% endif %}</div>
+  </div>
+  {% if assignment %}<span class="badge {{ assignment.status|badge }}">{{ assignment.get_status_display }}</span>{% endif %}
+</div>
+
+<div class="grid grid-2">
+  <div>
+    <div class="card">
+      <h2>Этапы практики</h2>
+      <ol class="steps">
+        {% for s in steps %}
+        <li class="{{ s.state }}">
+          <span class="dot">{% if s.state == "done" %}&#10003;{% elif s.state == "warn" %}!{% else %}{{ forloop.counter }}{% endif %}</span>
+          <div>
+            <div class="title">{% if s.url %}<a href="{% url s.url %}">{{ s.title }}</a>{% else %}{{ s.title }}{% endif %}</div>
+            {% if s.detail %}<div class="detail">{{ s.detail }}</div>{% endif %}
+          </div>
+          <div class="when">{% if s.date %}{{ s.date|date:"d.m.Y" }}{% endif %}</div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div>
+    {% if deadline %}
+    <div class="card deadline {% if deadline.2 %}late{% endif %}">
+      <div class="muted small">Ближайший срок</div>
+      <h3>{{ deadline.0 }}</h3>
+      <div class="date">{{ deadline.1|date:"d.m.Y" }}</div>
+      {% if deadline.2 %}<div class="hint bad">Срок прошёл - загрузите отчёт как можно скорее</div>{% endif %}
+    </div>
+    {% endif %}
+    {% if practice %}
+    <div class="card">
+      <h2>{{ practice.name }}</h2>
+      <dl class="props">
+        <dt>Вид, тип</dt><dd>{{ practice.get_kind_display }}{% if practice.type %}, {{ practice.type }}{% endif %}</dd>
+        <dt>Сроки</dt><dd>{{ practice.start_date|date:"d.m.Y" }} - {{ practice.end_date|date:"d.m.Y" }}</dd>
+        <dt>Сдать отчёт до</dt><dd>{{ practice.report_deadline|date:"d.m.Y"|default:"-" }}</dd>
+        <dt>Запись на места</dt><dd>{% if practice.enrollment_open %}<span class="badge ok">открыта</span>{% else %}<span class="badge">закрыта</span>{% endif %}</dd>
+      </dl>
+    </div>
+    {% else %}
+    <div class="card empty">Для вашей группы практика пока не запланирована.</div>
+    {% endif %}
+    {% if assignment %}
+    <div class="card">
+      <h2>Место практики</h2>
+      <p><strong>{{ assignment.place.organization }}</strong><br>{{ assignment.place.title }}</p>
+      <p class="small muted">Руководитель от предприятия: {{ assignment.company_supervisor|default:"не назначен" }}<br>
+        Руководитель от вуза: {{ assignment.university_supervisor|default:"не назначен" }}</p>
+      <div class="actions"><a class="btn secondary small" href="{% url 'assignment' %}">Направление</a>
+        <a class="btn secondary small" href="{% url 'diary' %}">Дневник</a>
+        <a class="btn secondary small" href="{% url 'report' %}">Отчёт</a></div>
+    </div>
+    {% elif practice and practice.enrollment_open %}
+    <div class="card"><h2>Выбор места</h2><p class="muted">Выберите место в каталоге и подайте заявку - кафедра рассмотрит её в ближайшее время.</p>
+      <a class="btn" href="{% url 'places' %}">Перейти к местам практики</a></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

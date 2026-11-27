@@ -1,0 +1,29 @@
+{% extends "portal/base.html" %}
+{% block title %}Места практики{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Места практики</h1><div class="muted">Предприятия, с которыми кафедра организует практику вашей группы</div></div></div>
+<form class="card filters" method="get">
+  <div class="field"><label for="org">Предприятие</label>
+    <select name="org" id="org"><option value="">Все предприятия</option>
+      {% for o in orgs %}<option value="{{ o.ext_id }}" {% if org == o.ext_id|stringformat:"s" %}selected{% endif %}>{{ o.name }}</option>{% endfor %}
+    </select></div>
+  <label class="check"><input type="checkbox" name="free" value="1" {% if only_free %}checked{% endif %}> только со свободными местами</label>
+  <button class="btn secondary" type="submit">Показать</button>
+</form>
+<div class="grid grid-3">
+  {% for p in places %}
+  <div class="card place-card">
+    <div class="org">{{ p.organization.name }}</div>
+    <h3><a href="{% url 'place_detail' p.ext_id %}">{{ p.title }}</a></h3>
+    {% if p.address %}<div class="small muted">{{ p.address }}</div>{% endif %}
+    <div class="bar"><span style="width: {% widthratio p.free_slots p.slots 100 %}%"></span></div>
+    <div class="foot">
+      <span class="slots {% if p.free_slots == 0 %}none{% endif %}">свободно {{ p.free_slots }} из {{ p.slots }}</span>
+      <a class="btn small {% if p.free_slots == 0 %}secondary{% endif %}" href="{% url 'place_detail' p.ext_id %}">Подробнее</a>
+    </div>
+  </div>
+  {% empty %}
+  <div class="card empty">Подходящих мест не найдено.</div>
+  {% endfor %}
+</div>
+{% endblock %}

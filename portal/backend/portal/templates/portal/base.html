@@ -1,0 +1,41 @@
+{% load static portal_tags %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Портал практики{% endblock %} - ЗабГУ</title>
+  <link rel="stylesheet" href="{% static 'portal/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="logo">ПП</span>
+      <span>Портал практики<small>ЗабГУ, кафедра ПИМ</small></span></a>
+    <nav class="nav">
+      {% if is_student %}
+        <a class="{% active 'dashboard' %}" href="{% url 'dashboard' %}">Моя практика</a>
+        <a class="{% active 'places' 'place_detail' %}" href="{% url 'places' %}">Места практики</a>
+        <a class="{% active 'applications' %}" href="{% url 'applications' %}">Мои заявки</a>
+        <a class="{% active 'assignment' %}" href="{% url 'assignment' %}">Направление</a>
+        <a class="{% active 'diary' %}" href="{% url 'diary' %}">Дневник</a>
+        <a class="{% active 'report' %}" href="{% url 'report' %}">Отчёт</a>
+      {% elif is_company %}
+        <a class="{% active 'company_home' 'company_diary' 'company_review' %}" href="{% url 'company_home' %}">Мои практиканты</a>
+        <a class="{% active 'company_contracts' %}" href="{% url 'company_contracts' %}">Договоры</a>
+      {% endif %}
+    </nav>
+    {% if user.is_authenticated %}
+    <div class="user">
+      <span>{{ user.display_name }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Выйти</button></form>
+    </div>
+    {% endif %}
+  </div>
+</header>
+<main class="wrap">
+  {% if messages %}<ul class="messages">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">Организация практики студентов · данные синхронизируются с АРМ кафедры (1С:Предприятие)</footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.env
+portal/backend/db.sqlite3
+portal/backend/media/
+portal/backend/staticfiles/
+__pycache__/
+*.pyc

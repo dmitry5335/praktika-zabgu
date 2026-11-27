@@ -1,0 +1,304 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Обмен с порталом практики</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаВыполнитьОбменСейчас" id="29">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ВыполнитьОбменСейчас</CommandName>
+				<ExtendedTooltip name="ФормаВыполнитьОбменСейчасРасширеннаяПодсказка" id="30"/>
+			</Button>
+			<Button name="ФормаПроверитьСвязь" id="31">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПроверитьСвязь</CommandName>
+				<ExtendedTooltip name="ФормаПроверитьСвязьРасширеннаяПодсказка" id="32"/>
+			</Button>
+			<Button name="ФормаСохранить" id="33">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.Сохранить</CommandName>
+				<ExtendedTooltip name="ФормаСохранитьРасширеннаяПодсказка" id="34"/>
+			</Button>
+			<Button name="ФормаЗарегистрироватьВсе" id="35">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ЗарегистрироватьВсе</CommandName>
+				<ExtendedTooltip name="ФормаЗарегистрироватьВсеРасширеннаяПодсказка" id="36"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНастройки" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подключение к порталу</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="11"/>
+			<ChildItems>
+				<InputField name="АдресПортала" id="1">
+					<DataPath>АдресПортала</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>45</Width>
+					<ContextMenu name="АдресПорталаКонтекстноеМеню" id="2"/>
+					<ExtendedTooltip name="АдресПорталаРасширеннаяПодсказка" id="3"/>
+				</InputField>
+				<InputField name="ТокенОбмена" id="4">
+					<DataPath>ТокенОбмена</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<Width>45</Width>
+					<PasswordMode>true</PasswordMode>
+					<ContextMenu name="ТокенОбменаКонтекстноеМеню" id="5"/>
+					<ExtendedTooltip name="ТокенОбменаРасширеннаяПодсказка" id="6"/>
+				</InputField>
+				<CheckBoxField name="ИспользоватьОбмен" id="7">
+					<DataPath>ИспользоватьОбмен</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<CheckBoxType>Auto</CheckBoxType>
+					<ContextMenu name="ИспользоватьОбменКонтекстноеМеню" id="8"/>
+					<ExtendedTooltip name="ИспользоватьОбменРасширеннаяПодсказка" id="9"/>
+				</CheckBoxField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="ГруппаСостояние" id="24">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Состояние обмена</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<Representation>NormalSeparation</Representation>
+			<ExtendedTooltip name="ГруппаСостояниеРасширеннаяПодсказка" id="25"/>
+			<ChildItems>
+				<InputField name="ДатаПоследнегоОбмена" id="12">
+					<DataPath>ДатаПоследнегоОбмена</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ДатаПоследнегоОбменаКонтекстноеМеню" id="13"/>
+					<ExtendedTooltip name="ДатаПоследнегоОбменаРасширеннаяПодсказка" id="14"/>
+				</InputField>
+				<InputField name="РезультатПоследнегоОбмена" id="15">
+					<DataPath>РезультатПоследнегоОбмена</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<Height>3</Height>
+					<MultiLine>true</MultiLine>
+					<ContextMenu name="РезультатПоследнегоОбменаКонтекстноеМеню" id="16"/>
+					<ExtendedTooltip name="РезультатПоследнегоОбменаРасширеннаяПодсказка" id="17"/>
+				</InputField>
+				<InputField name="КВыгрузке" id="18">
+					<DataPath>КВыгрузке</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="КВыгрузкеКонтекстноеМеню" id="19"/>
+					<ExtendedTooltip name="КВыгрузкеРасширеннаяПодсказка" id="20"/>
+				</InputField>
+				<InputField name="ПоследнееСобытиеПортала" id="21">
+					<DataPath>ПоследнееСобытиеПортала</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<EditMode>EnterOnInput</EditMode>
+					<ContextMenu name="ПоследнееСобытиеПорталаКонтекстноеМеню" id="22"/>
+					<ExtendedTooltip name="ПоследнееСобытиеПорталаРасширеннаяПодсказка" id="23"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<LabelDecoration name="Пояснение" id="26">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обмен запускается регламентным заданием каждые 5 минут (если включён флажок) и вручную. 1С отправляет изменения методом POST /api/v1/sync/&lt;тип&gt;/ и забирает события портала GET /api/v1/events/.</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ПояснениеКонтекстноеМеню" id="27"/>
+			<ExtendedTooltip name="ПояснениеРасширеннаяПодсказка" id="28"/>
+		</LabelDecoration>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:DataProcessorObject.ОбменСПорталом</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="АдресПортала" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес портала</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТокенОбмена" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Ключ обмена (токен)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>64</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИспользоватьОбмен" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обмен по расписанию (каждые 5 минут)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаПоследнегоОбмена" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Последний обмен</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РезультатПоследнегоОбмена" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КВыгрузке" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Объектов к отправке</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоследнееСобытиеПортала" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Последнее событие портала</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ВыполнитьОбменСейчас" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выполнить обмен сейчас</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Получить события портала и отправить изменения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыполнитьОбменСейчас</Action>
+			<Representation>Text</Representation>
+		</Command>
+		<Command name="ПроверитьСвязь" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить связь</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>GET /api/v1/ping/ с ключом обмена</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьСвязь</Action>
+			<Representation>Text</Representation>
+		</Command>
+		<Command name="Сохранить" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сохранить настройки</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать адрес, ключ и флажок в константы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Сохранить</Action>
+			<Representation>Text</Representation>
+		</Command>
+		<Command name="ЗарегистрироватьВсе" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Зарегистрировать все данные</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отметить все справочники и документы к повторной отправке на портал</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗарегистрироватьВсе</Action>
+			<Representation>Text</Representation>
+		</Command>
+	</Commands>
+</Form>

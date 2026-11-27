@@ -1,0 +1,37 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Направление на практику{% endblock %}
+{% block content %}
+{% if not a %}
+<div class="page-head"><h1>Направление на практику</h1></div>
+<div class="card empty">Направление ещё не оформлено. Оно появится здесь, когда кафедра одобрит вашу заявку.</div>
+{% else %}
+<div class="page-head"><div><h1>Направление на практику{% if a.number %} № {{ a.number }}{% endif %}</h1>
+  <div class="muted">{{ a.practice.name }}</div></div>
+  <div class="actions"><span class="badge {{ a.status|badge }}">{{ a.get_status_display }}</span>
+    <a class="btn secondary" href="{% url 'assignment_print' %}" target="_blank">Версия для печати</a></div></div>
+<div class="grid grid-2">
+  <div class="card">
+    <h2>Место практики</h2>
+    <dl class="props">
+      <dt>Предприятие</dt><dd>{{ a.place.organization.name }}</dd>
+      <dt>Направление работ</dt><dd>{{ a.place.title }}</dd>
+      <dt>Адрес</dt><dd>{{ a.place.address|default:a.place.organization.address|default:"-" }}</dd>
+      <dt>Сроки практики</dt><dd>{{ a.practice.start_date|date:"d.m.Y" }} - {{ a.practice.end_date|date:"d.m.Y" }}</dd>
+      <dt>Договор</dt><dd>{% if a.contract %}№ {{ a.contract.number }}{% if a.contract.date %} от {{ a.contract.date|date:"d.m.Y" }}{% endif %} <span class="badge {{ a.contract.status|badge }}">{{ a.contract.get_status_display }}</span>{% else %}-{% endif %}</dd>
+      <dt>Приказ</dt><dd>{% if a.order_signed %}№ {{ a.order_number }} от {{ a.order_date|date:"d.m.Y" }}{% else %}<span class="muted">готовится</span>{% endif %}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h2>Руководители практики</h2>
+    <h3>От вуза</h3>
+    {% if a.university_supervisor %}<p>{{ a.university_supervisor.full_name }}<br><span class="small muted">{{ a.university_supervisor.position }}{% if a.university_supervisor.email %} · <a href="mailto:{{ a.university_supervisor.email }}">{{ a.university_supervisor.email }}</a>{% endif %}</span></p>{% else %}<p class="muted">не назначен</p>{% endif %}
+    <h3>От предприятия</h3>
+    {% if a.company_supervisor %}<p>{{ a.company_supervisor.full_name }}<br><span class="small muted">{{ a.company_supervisor.position }}{% if a.company_supervisor.email %} · <a href="mailto:{{ a.company_supervisor.email }}">{{ a.company_supervisor.email }}</a>{% endif %}{% if a.company_supervisor.phone %} · {{ a.company_supervisor.phone }}{% endif %}</span></p>{% else %}<p class="muted">не назначен</p>{% endif %}
+  </div>
+</div>
+<div class="card">
+  <h2>Индивидуальное задание {% if a.task_approved %}<span class="badge ok">утверждено</span>{% elif a.task %}<span class="badge warn">ожидает утверждения</span>{% endif %}</h2>
+  <p class="pre">{{ a.task|default:"Задание выдаёт руководитель практики от вуза." }}</p>
+</div>
+{% endif %}
+{% endblock %}

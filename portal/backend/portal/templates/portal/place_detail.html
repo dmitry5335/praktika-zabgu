@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}
+{% block title %}{{ place.title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a class="small" href="{% url 'places' %}">&larr; все места</a><h1>{{ place.title }}</h1>
+  <div class="muted">{{ place.organization.name }}</div></div>
+  <span class="badge {% if place.free_slots %}ok{% else %}bad{% endif %}">свободно {{ place.free_slots }} из {{ place.slots }}</span></div>
+<div class="grid grid-2">
+  <div class="card">
+    <h2>Задачи практиканта</h2>
+    <p class="pre">{{ place.description|default:"Описание задач уточняется у руководителя." }}</p>
+    <dl class="props">
+      <dt>Практика</dt><dd>{{ place.practice.name }}</dd>
+      <dt>Сроки</dt><dd>{{ place.practice.start_date|date:"d.m.Y" }} - {{ place.practice.end_date|date:"d.m.Y" }}</dd>
+      <dt>Адрес</dt><dd>{{ place.address|default:place.organization.address|default:"-" }}</dd>
+      <dt>Руководитель от предприятия</dt><dd>{% if place.supervisor %}{{ place.supervisor.full_name }}{% if place.supervisor.position %}, {{ place.supervisor.position }}{% endif %}{% else %}-{% endif %}</dd>
+    </dl>
+  </div>
+  <div class="card">
+    <h2>Заявка на место</h2>
+    <form method="post">{% csrf_token %}
+      <div class="field">{{ form.comment.label_tag }}{{ form.comment }}</div>
+      {% if can %}<button class="btn" type="submit">Подать заявку</button>
+      {% else %}<button class="btn" type="button" disabled>Подать заявку</button><div class="hint bad">{{ reason }}</div>{% endif %}
+    </form>
+    <p class="hint">Заявку рассматривает ответственный за практику на кафедре. Решение появится в разделе «Мои заявки».</p>
+  </div>
+</div>
+{% endblock %}

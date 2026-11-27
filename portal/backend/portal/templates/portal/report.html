@@ -1,0 +1,45 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Отчёт о практике{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Отчёт о практике</h1>
+  {% if a %}<div class="muted">Срок сдачи: {{ a.practice.report_deadline|date:"d.m.Y"|default:"не установлен" }}</div>{% endif %}</div>
+  {% if a %}<span class="badge {{ a.status|badge }}">{{ a.get_status_display }}</span>{% endif %}</div>
+{% if not a %}
+<div class="card empty">Загрузка отчёта станет доступна после оформления направления на практику.</div>
+{% else %}
+{% if a.grade %}
+<div class="card deadline" style="border-left-color:var(--ok)">
+  <div class="muted small">Итоговая оценка</div>
+  <div class="date">{{ a.grade|grade_label }} ({{ a.grade }})</div>
+  {% if a.defense_date %}<div class="muted">Защита: {{ a.defense_date|date:"d.m.Y" }}</div>{% endif %}
+</div>
+{% endif %}
+<div class="grid grid-2">
+  <div class="card table-wrap">
+    <h2>История версий</h2>
+    {% if versions %}
+    <table class="list">
+      <tr><th>Версия</th><th>Загружена</th><th>Статус</th><th>Замечание руководителя</th></tr>
+      {% for v in versions %}
+      <tr>
+        <td><a href="{% url 'report_file' v.pk %}">v{{ v.version }}</a><div class="small muted">{{ v.file_name }}</div></td>
+        <td>{{ v.uploaded_at|date:"d.m.Y H:i" }}</td>
+        <td><span class="badge {{ v.status|badge }}">{{ v.get_status_display }}</span>{% if v.reviewed_at %}<div class="small muted">{{ v.reviewed_at|date:"d.m.Y" }}</div>{% endif %}</td>
+        <td class="small pre">{{ v.comment|default:"-" }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}<div class="empty">Отчёт ещё не загружался.</div>{% endif %}
+  </div>
+  <div class="card">
+    <h2>Загрузить отчёт</h2>
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      <div class="field">{{ form.file.label_tag }}{{ form.file }}{{ form.file.errors }}</div>
+      {% if can %}<button class="btn" type="submit">Отправить на проверку</button>
+      {% else %}<button class="btn" type="button" disabled>Отправить на проверку</button><div class="hint bad">{{ reason }}</div>{% endif %}
+    </form>
+    <p class="hint">Каждая загрузка - новая версия. Отчёт проверяет руководитель практики от вуза; результат и замечания появятся в истории версий.</p>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

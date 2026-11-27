@@ -1,0 +1,27 @@
+{% load static %}<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход - Портал практики ЗабГУ</title>
+  <link rel="stylesheet" href="{% static 'portal/style.css' %}">
+</head>
+<body class="login-page">
+  <div class="login-card">
+    <div class="brand"><span class="logo" style="color:#fff">ПП</span>
+      <span>Портал практики<small>ЗабГУ, кафедра прикладной информатики и математики</small></span></div>
+    <h2>Вход в личный кабинет</h2>
+    <p class="muted small">Для студентов и руководителей практики от предприятий. Логин и пароль выдаёт кафедра.</p>
+    {% if form.non_field_errors %}<ul class="messages"><li class="error">Неверный логин или пароль</li></ul>{% endif %}
+    <form method="post">{% csrf_token %}
+      <div class="field"><label for="id_username">Логин</label>
+        <input type="text" name="username" id="id_username" autofocus autocomplete="username" value="{{ form.username.value|default:'' }}" required></div>
+      <div class="field"><label for="id_password">Пароль</label>
+        <input type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn" type="submit">Войти</button>
+    </form>
+    <p class="demo">Сотрудникам кафедры: данные вносятся в АРМ «Практика студентов» (1С), сюда они попадают автоматически при обмене.</p>
+  </div>
+</body>
+</html>

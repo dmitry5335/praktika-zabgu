@@ -1,0 +1,26 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>Направление на практику - {{ a.student.full_name }}</title>
+<link rel="stylesheet" href="{% static 'portal/style.css' %}"></head>
+<body style="background:#fff">
+<div class="print-page">
+  <div class="no-print"><button class="btn" onclick="window.print()">Печать</button> <a href="{% url 'assignment' %}">вернуться</a></div>
+  <div class="center">ФГБОУ ВО «Забайкальский государственный университет»<br>Факультет компьютерных наук и телекоммуникаций<br>Кафедра прикладной информатики и математики</div>
+  <h1>НАПРАВЛЕНИЕ НА ПРАКТИКУ{% if a.number %} № {{ a.number }}{% endif %}</h1>
+  <table>
+    <tr><td>Обучающийся</td><td>{{ a.student.full_name }}</td></tr>
+    <tr><td>Группа, курс</td><td>{{ a.student.group.name }}, {{ a.student.group.course }} курс</td></tr>
+    <tr><td>Направление подготовки</td><td>{{ a.student.group.direction }}</td></tr>
+    <tr><td>Вид и тип практики</td><td>{{ a.practice.get_kind_display }} практика{% if a.practice.type %}, {{ a.practice.type }}{% endif %}</td></tr>
+    <tr><td>Сроки практики</td><td>с {{ a.practice.start_date|date:"d.m.Y" }} по {{ a.practice.end_date|date:"d.m.Y" }}</td></tr>
+    <tr><td>Профильная организация</td><td>{{ a.place.organization.name }}{% if a.place.organization.address %}, {{ a.place.organization.address }}{% endif %}</td></tr>
+    <tr><td>Место (подразделение)</td><td>{{ a.place.title }}</td></tr>
+    <tr><td>Договор о практической подготовке</td><td>{% if a.contract %}№ {{ a.contract.number }}{% if a.contract.date %} от {{ a.contract.date|date:"d.m.Y" }}{% endif %}{% else %}-{% endif %}</td></tr>
+    <tr><td>Приказ о направлении</td><td>{% if a.order_signed %}№ {{ a.order_number }} от {{ a.order_date|date:"d.m.Y" }}{% else %}-{% endif %}</td></tr>
+    <tr><td>Руководитель от вуза</td><td>{{ a.university_supervisor.full_name|default:"-" }}{% if a.university_supervisor.position %}, {{ a.university_supervisor.position }}{% endif %}</td></tr>
+    <tr><td>Руководитель от организации</td><td>{{ a.company_supervisor.full_name|default:"-" }}{% if a.company_supervisor.position %}, {{ a.company_supervisor.position }}{% endif %}</td></tr>
+  </table>
+  <p><strong>Индивидуальное задание:</strong></p>
+  <p class="pre">{{ a.task|default:"-" }}</p>
+  <div class="sign"><span>Руководитель практики от вуза ____________</span><span>Дата {{ today|date:"d.m.Y" }}</span></div>
+</div>
+</body></html>

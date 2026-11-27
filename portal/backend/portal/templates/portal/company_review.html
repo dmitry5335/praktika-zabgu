@@ -1,0 +1,15 @@
+{% extends "portal/base.html" %}
+{% block title %}Отзыв - {{ a.student.full_name }}{% endblock %}
+{% block content %}
+<div class="page-head"><div><a class="small" href="{% url 'company_home' %}">&larr; мои практиканты</a>
+  <h1>Отзыв о прохождении практики</h1><div class="muted">{{ a.student.full_name }}, группа {{ a.student.group }} · {{ a.place.title }}</div></div>
+  {% if review %}<span class="badge ok">отправлен {{ review.submitted_at|date:"d.m.Y H:i" }}</span>{% endif %}</div>
+<div class="card">
+  <form method="post">{% csrf_token %}
+    <div class="field">{{ form.text.label_tag }}{{ form.text }}{{ form.text.errors }}</div>
+    <div class="field" style="max-width:320px">{{ form.recommended_grade.label_tag }}{{ form.recommended_grade }}{{ form.recommended_grade.errors }}</div>
+    <button class="btn" type="submit">{% if review %}Обновить отзыв{% else %}Отправить отзыв{% endif %}</button>
+  </form>
+  <p class="hint">Отзыв и рекомендуемая оценка передаются на кафедру и учитываются при защите практики. Повторная отправка заменит отзыв.</p>
+</div>
+{% endblock %}

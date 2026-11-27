@@ -1,0 +1,25 @@
+{% extends "portal/base.html" %}{% load portal_tags %}
+{% block title %}Мои практиканты{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Мои практиканты</h1>
+  <div class="muted">{{ sup.full_name }}{% if sup.position %}, {{ sup.position }}{% endif %} · {{ sup.organization }}</div></div>
+  <a class="btn secondary" href="{% url 'company_contracts' %}">Договоры предприятия</a></div>
+<div class="card table-wrap">
+  {% if items %}
+  <table class="list">
+    <tr><th>Студент</th><th>Место</th><th>Статус</th><th>Дневник</th><th>Отзыв</th><th></th></tr>
+    {% for a in items %}
+    <tr>
+      <td><strong>{{ a.student.full_name }}</strong><div class="small muted">группа {{ a.student.group }}</div></td>
+      <td>{{ a.place.title }}<div class="small muted">{{ a.practice.start_date|date:"d.m.Y" }} - {{ a.practice.end_date|date:"d.m.Y" }}</div></td>
+      <td><span class="badge {{ a.status|badge }}">{{ a.get_status_display }}</span></td>
+      <td>{{ a.diary_confirmed }} / {{ a.diary_total }}{% if a.diary_total > a.diary_confirmed %} <span class="badge warn">ждут</span>{% endif %}</td>
+      <td>{% if a.pk in reviewed %}<span class="badge ok">есть</span>{% else %}<span class="badge">нет</span>{% endif %}</td>
+      <td><div class="actions"><a class="btn small" href="{% url 'company_diary' a.ext_id %}">Дневник</a>
+        <a class="btn secondary small" href="{% url 'company_review' a.ext_id %}">Отзыв</a></div></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}<div class="empty">Практикантов пока нет: они появятся после того, как кафедра оформит направления.</div>{% endif %}
+</div>
+{% endblock %}
