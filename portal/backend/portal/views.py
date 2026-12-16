@@ -1,3 +1,4 @@
+import uuid
 from functools import wraps
 
 from django.contrib import messages
@@ -11,10 +12,10 @@ from django.views.decorators.http import require_POST
 
 from . import events
 from .files import file_response
-from .forms import ApplicationForm, DiaryEntryForm, ReportUploadForm, ReviewForm, ScanUploadForm
-from .models import (Application, ApplicationStatus, Assignment, AssignmentStatus, Contract, ContractStatus,
-                     DiaryEntry, Organization, Place, Practice, ReportVersion, Review)
-from .rules import can_apply, can_edit_diary, can_upload_report, checklist, nearest_deadline
+from .forms import ApplicationForm, DiaryEntryForm, OwnPlaceForm, ReportUploadForm, ReviewForm, ScanUploadForm
+from .models import (Application, ApplicationKind, ApplicationStatus, Assignment, AssignmentStatus, Contract,
+                     ContractStatus, DiaryEntry, Organization, Place, Practice, ReportVersion, Review)
+from .rules import (can_apply, can_edit_diary, can_propose_own, can_upload_report, checklist, nearest_deadline)
 
 
 def student_required(view):
@@ -53,14 +54,30 @@ def _assignment_or_none(student):
     return student.current_assignment()
 
 
+def _uuid(value):
+    try:
+        return uuid.UUID(str(value))
+    except (TypeError, ValueError):
+        return None
+
+
+def _int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 @student_required
 def dashboard(request):
     st = request.student
     a = _assignment_or_none(st)
     apps = list(st.applications.select_related("place__organization", "practice"))
     practice = a.practice if a else Practice.objects.filter(groups=st.group).order_by("-start_date").first()
+    can_own, _, _ = can_propose_own(st)
+    pending = next((x for x in apps if x.status == ApplicationStatus.NEW), None)
     return render(request, "portal/dashboard.html", {
-        "student": st, "assignment": a, "practice": practice,
+        "student": st, "assignment": a, "practice": practice, "can_own": can_own and not a, "pending": pending,
         "steps": checklist(st, a, apps),
         "deadline": nearest_deadline(practice, a),
         "today": timezone.localdate(),
@@ -79,7 +96,38 @@ def places(request):
     if only_free:
         qs = qs.filter(free_slots__gt=0)
     orgs = Organization.objects.filter(places__published=True, places__practice__groups=st.group).distinct()
-    return render(request, "portal/places.html", {"places": qs, "orgs": orgs, "org": org, "only_free": only_free})
+    can_own, own_reason, _ = can_propose_own(st)
+    return render(request, "portal/places.html", {"places": qs, "orgs": orgs, "org": org, "only_free": only_free,
+                                                  "can_own": can_own, "own_reason": own_reason})
+
+
+@student_required
+def own_place(request):
+    st = request.student
+    ok, reason, practice = can_propose_own(st)
+    form = OwnPlaceForm(request.POST or None, request.FILES or None)
+    if request.method == "POST":
+        if not ok:
+            messages.error(request, reason)
+            return redirect("own_place")
+        if form.is_valid():
+            c = form.cleaned_data
+            with transaction.atomic():
+                app = Application(student=st, practice=practice, kind=ApplicationKind.OWN, comment=c["comment"],
+                                  **{k: c[k] for k in ("company_name", "company_inn", "company_address",
+                                                       "company_unit", "supervisor_name", "supervisor_position",
+                                                       "supervisor_phone", "supervisor_email")})
+                letter = c.get("consent_letter")
+                if letter:
+                    app.consent_letter.save(letter.name, letter, save=False)
+                    app.consent_name = letter.name
+                app.save()
+                events.emit_application_created(app)
+            messages.success(request, "Заявка на своё место отправлена. Кафедра проверит предприятие, заведёт место "
+                                      "в 1С и сообщит решение на портале - повторно подавать заявку не нужно.")
+            return redirect("applications")
+    return render(request, "portal/own_place.html", {"form": form, "can": ok, "reason": reason,
+                                                     "practice": practice})
 
 
 @student_required
@@ -105,7 +153,8 @@ def place_detail(request, ext_id):
 @student_required
 def applications(request):
     apps = request.student.applications.select_related("place__organization", "practice")
-    return render(request, "portal/applications.html", {"apps": apps})
+    can_own, own_reason, _ = can_propose_own(request.student)
+    return render(request, "portal/applications.html", {"apps": apps, "can_own": can_own, "own_reason": own_reason})
 
 
 @require_POST
@@ -145,14 +194,14 @@ def diary(request):
     editable, reason = can_edit_diary(a)
     edit = None
     if request.GET.get("edit"):
-        edit = DiaryEntry.objects.filter(pk=request.GET["edit"], assignment=a, confirmed=False).first()
+        edit = DiaryEntry.objects.filter(pk=_uuid(request.GET["edit"]), assignment=a, confirmed=False).first()
     if request.method == "POST":
         if not editable:
             messages.error(request, reason)
             return redirect("diary")
         action = request.POST.get("action", "save")
         if action == "delete":
-            entry = get_object_or_404(DiaryEntry, pk=request.POST.get("entry"), assignment=a)
+            entry = get_object_or_404(DiaryEntry, pk=_uuid(request.POST.get("entry")), assignment=a)
             if entry.confirmed:
                 messages.error(request, "Подтверждённую запись удалить нельзя")
             else:
@@ -163,7 +212,7 @@ def diary(request):
             return redirect("diary")
         entry = None
         if request.POST.get("entry"):
-            entry = get_object_or_404(DiaryEntry, pk=request.POST["entry"], assignment=a)
+            entry = get_object_or_404(DiaryEntry, pk=_uuid(request.POST["entry"]), assignment=a)
             if entry.confirmed:
                 messages.error(request, "Запись подтверждена руководителем, изменить её нельзя")
                 return redirect("diary")
@@ -249,7 +298,7 @@ def company_contracts(request):
     sup = request.supervisor
     contracts = Contract.objects.filter(organization=sup.organization).order_by("-date")
     if request.method == "POST":
-        c = get_object_or_404(Contract, pk=request.POST.get("contract"), organization=sup.organization)
+        c = get_object_or_404(Contract, pk=_int(request.POST.get("contract")), organization=sup.organization)
         form = ScanUploadForm(request.POST, request.FILES)
         if c.status != ContractStatus.SIGNING:
             messages.error(request, "Скан можно загрузить только для договора, ожидающего подписи предприятия")
@@ -278,7 +327,7 @@ def _my_assignment(request, ext_id):
 def company_diary(request, ext_id):
     a = _my_assignment(request, ext_id)
     if request.method == "POST":
-        ids = request.POST.getlist("confirm")
+        ids = [x for x in map(_uuid, request.POST.getlist("confirm")) if x]
         with transaction.atomic():
             n = DiaryEntry.objects.filter(assignment=a, pk__in=ids, confirmed=False).update(
                 confirmed=True, confirmed_at=timezone.now())

@@ -155,7 +155,8 @@ def apply_place(it: s.PlaceIn):
                   practice=ref(Practice, it.practice, "practice"),
                   supervisor=ref(CompanySupervisor, it.supervisor, "company-supervisor", required=False),
                   title=it.title, description=it.description, address=it.address,
-                  slots=it.slots, free_slots=it.free_slots, published=it.published)
+                  slots=it.slots, free_slots=it.free_slots, published=it.published,
+                  reserved_for=ref(Student, it.student, "student", required=False))
 
 
 def apply_contract(it: s.ContractIn):
@@ -172,7 +173,11 @@ def apply_application(it: s.ApplicationDecisionIn):
         return False
     app.status = it.status
     app.reject_reason = it.reject_reason
-    app.save(update_fields=["status", "reject_reason", "updated_at"])
+    fields = ["status", "reject_reason", "updated_at"]
+    if it.place is not None:
+        app.place = ref(Place, it.place, "place")
+        fields.append("place")
+    app.save(update_fields=fields)
     return False
 
 
@@ -235,7 +240,8 @@ SYNC_TYPES = {
     "practices": (s.PracticeIn, apply_practice, "Практики: сроки, группы, запись открыта"),
     "places": (s.PlaceIn, apply_place, "Места практики со свободными местами"),
     "contracts": (s.ContractIn, apply_contract, "Договоры о практике"),
-    "applications": (s.ApplicationDecisionIn, apply_application, "Решение по заявке: статус, причина отказа"),
+    "applications": (s.ApplicationDecisionIn, apply_application,
+                     "Решение по заявке: статус, причина отказа, место (для своего предприятия)"),
     "assignments": (s.AssignmentIn, apply_assignment,
                     "Направления: место, руководители, задание, приказ, статус, оценка"),
     "reports": (s.ReportReviewIn, apply_report, "Результат проверки версии отчёта"),

@@ -358,6 +358,7 @@
 					</Synonym>
 					<Comment/>
 					<Type>
+						<v8:Type>cfg:DocumentRef.ЗаявкаНаПрактику</v8:Type>
 						<v8:Type>cfg:DocumentRef.ДоговорОПрактике</v8:Type>
 						<v8:Type>cfg:DocumentRef.СдачаОтчета</v8:Type>
 					</Type>

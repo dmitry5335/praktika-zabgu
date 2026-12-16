@@ -33,6 +33,11 @@ class ApplicationStatus(models.TextChoices):
     WITHDRAWN = "withdrawn", "Отозвана студентом"
 
 
+class ApplicationKind(models.TextChoices):
+    CATALOG = "catalog", "Место из каталога"
+    OWN = "own", "Своё предприятие"
+
+
 class ContractStatus(models.TextChoices):
     DRAFT = "draft", "Проект"
     SIGNING = "signing", "Ожидает подписи предприятия"
@@ -185,6 +190,8 @@ class Place(Synced):
     supervisor = models.ForeignKey(CompanySupervisor, on_delete=models.SET_NULL, null=True, blank=True,
                                    related_name="places", verbose_name="руководитель")
     published = models.BooleanField("опубликовано", default=True)
+    reserved_for = models.ForeignKey("Student", on_delete=models.SET_NULL, null=True, blank=True,
+                                     related_name="reserved_places", verbose_name="закреплено за студентом")
 
     class Meta:
         verbose_name = "место практики"
@@ -216,12 +223,31 @@ class Contract(Synced):
         return f"Договор № {self.number}" if self.number else "Договор (без номера)"
 
 
+def consent_upload_to(instance, filename):
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "bin"
+    return f"consent/{instance.id}.{ext}"
+
+
 class Application(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="applications", verbose_name="студент")
     practice = models.ForeignKey(Practice, on_delete=models.PROTECT, related_name="applications",
                                  verbose_name="практика")
-    place = models.ForeignKey(Place, on_delete=models.PROTECT, related_name="applications", verbose_name="место")
+    kind = models.CharField("вид заявки", max_length=10, choices=ApplicationKind.choices,
+                            default=ApplicationKind.CATALOG)
+    place = models.ForeignKey(Place, on_delete=models.PROTECT, related_name="applications", verbose_name="место",
+                              null=True, blank=True)
+    company_name = models.CharField("предприятие", max_length=150, blank=True)
+    company_inn = models.CharField("ИНН предприятия", max_length=12, blank=True)
+    company_address = models.CharField("адрес предприятия", max_length=250, blank=True)
+    company_unit = models.CharField("подразделение, направление работ", max_length=150, blank=True)
+    supervisor_name = models.CharField("руководитель от предприятия (ФИО)", max_length=150, blank=True)
+    supervisor_position = models.CharField("должность руководителя", max_length=100, blank=True)
+    supervisor_phone = models.CharField("телефон руководителя", max_length=20, blank=True)
+    supervisor_email = models.EmailField("e-mail руководителя", blank=True)
+    consent_letter = models.FileField("письмо-согласие предприятия", upload_to=consent_upload_to, null=True,
+                                      blank=True)
+    consent_name = models.CharField("имя файла письма", max_length=200, blank=True)
     comment = models.TextField("комментарий студента", blank=True)
     status = models.CharField("статус", max_length=10, choices=ApplicationStatus.choices,
                               default=ApplicationStatus.NEW)
@@ -235,7 +261,21 @@ class Application(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Заявка {self.student} - {self.place.title}"
+        return f"Заявка {self.student} - {self.target_title()}"
+
+    @property
+    def is_own(self):
+        return self.kind == ApplicationKind.OWN
+
+    def target_title(self):
+        if self.place_id:
+            return self.place.title
+        return self.company_unit or "своё предприятие"
+
+    def target_org(self):
+        if self.place_id:
+            return str(self.place.organization)
+        return self.company_name
 
 
 class Assignment(Synced):

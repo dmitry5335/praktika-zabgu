@@ -2,15 +2,16 @@
 {% block title %}Мои заявки{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Мои заявки</h1><div class="muted">Заявки на места практики и решения кафедры</div></div>
-  <a class="btn secondary" href="{% url 'places' %}">Выбрать место</a></div>
+  <div class="actions"><a class="btn secondary" href="{% url 'places' %}">Выбрать место</a>{% if can_own %}<a class="btn secondary" href="{% url 'own_place' %}">Предложить своё место</a>{% endif %}</div></div>
 <div class="card table-wrap">
   {% if apps %}
   <table class="list">
     <tr><th>Место</th><th>Подана</th><th>Статус</th><th>Комментарий / причина</th><th></th></tr>
     {% for a in apps %}
     <tr>
-      <td><strong>{{ a.place.title }}</strong><div class="small muted">{{ a.place.organization }}</div></td>
-      <td>{{ a.created_at|date:"d.m.Y H:i" }}</td>
+      <td><strong>{{ a.target_title }}</strong><div class="small muted">{{ a.target_org }}{% if a.is_own and a.company_inn %}, ИНН {{ a.company_inn }}{% endif %}</div>
+        {% if a.is_own %}<span class="badge info">своё предприятие</span>{% endif %}</td>
+      <td style="white-space:nowrap">{{ a.created_at|date:"d.m.Y H:i" }}</td>
       <td><span class="badge {{ a.status|badge }}">{{ a.get_status_display }}</span></td>
       <td class="small">{% if a.reject_reason %}<span style="color:var(--bad)">{{ a.reject_reason }}</span>{% else %}{{ a.comment|default:"-" }}{% endif %}</td>
       <td>{% if a.status == "new" %}<form method="post" action="{% url 'application_withdraw' a.pk %}" onsubmit="return confirm('Отозвать заявку?')">{% csrf_token %}<button class="btn danger small" type="submit">Отозвать</button></form>{% endif %}</td>

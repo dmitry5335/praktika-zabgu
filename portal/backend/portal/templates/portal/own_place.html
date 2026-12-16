@@ -1,0 +1,43 @@
+{% extends "portal/base.html" %}
+{% block title %}Предложить своё место{% endblock %}
+{% block content %}
+<div class="page-head"><div><a class="small" href="{% url 'places' %}">&larr; все места</a><h1>Предложить своё место практики</h1>
+  <div class="muted">Предприятие, которое вы нашли сами{% if practice %} · {{ practice.name }}, {{ practice.start_date|date:"d.m.Y" }} - {{ practice.end_date|date:"d.m.Y" }}{% endif %}</div></div></div>
+<div class="grid grid-2">
+  <div class="card">
+    <h2>Сведения о предприятии</h2>
+    <form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="form-row">
+        <div class="field">{{ form.company_name.label_tag }}{{ form.company_name }}{{ form.company_name.errors }}</div>
+        <div class="field">{{ form.company_inn.label_tag }}{{ form.company_inn }}{{ form.company_inn.errors }}</div>
+      </div>
+      <div class="field">{{ form.company_address.label_tag }}{{ form.company_address }}{{ form.company_address.errors }}</div>
+      <div class="field">{{ form.company_unit.label_tag }}{{ form.company_unit }}{{ form.company_unit.errors }}</div>
+      <div class="form-row">
+        <div class="field">{{ form.supervisor_name.label_tag }}{{ form.supervisor_name }}{{ form.supervisor_name.errors }}</div>
+        <div class="field">{{ form.supervisor_position.label_tag }}{{ form.supervisor_position }}{{ form.supervisor_position.errors }}</div>
+      </div>
+      <div class="form-row">
+        <div class="field">{{ form.supervisor_phone.label_tag }}{{ form.supervisor_phone }}{{ form.supervisor_phone.errors }}</div>
+        <div class="field">{{ form.supervisor_email.label_tag }}{{ form.supervisor_email }}{{ form.supervisor_email.errors }}</div>
+      </div>
+      <div class="hint" style="margin:-.5rem 0 .9rem">Нужен хотя бы один способ связи с руководителем: телефон или e-mail.</div>
+      <div class="field">{{ form.comment.label_tag }}{{ form.comment }}{{ form.comment.errors }}</div>
+      <div class="field">{{ form.consent_letter.label_tag }}{{ form.consent_letter }}{{ form.consent_letter.errors }}</div>
+      {% if can %}<button class="btn" type="submit">Отправить на кафедру</button>
+      {% else %}<button class="btn" type="button" disabled>Отправить на кафедру</button><div class="hint bad">{{ reason }}</div>{% endif %}
+    </form>
+  </div>
+  <div class="card">
+    <h2>Как рассматривается заявка</h2>
+    <ol class="plain-steps">
+      <li>Заявка уходит на кафедру при ближайшем обмене с АРМ кафедры (1С).</li>
+      <li>Ответственный за практику проверяет предприятие и связывается с руководителем.</li>
+      <li>Если всё в порядке, кафедра заводит предприятие и место в 1С и сразу одобряет заявку: место закрепляется за вами, формируется направление и, если договора нет, договор на подпись предприятию.</li>
+      <li>Решение появится в разделе «Мои заявки», повторно подавать заявку не нужно. При отказе будет указана причина.</li>
+    </ol>
+    <p class="hint">Одновременно может быть только одна активная заявка: на место из каталога или на своё предприятие.</p>
+  </div>
+</div>
+{% endblock %}

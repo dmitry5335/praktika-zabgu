@@ -616,6 +616,13 @@
 		</right>
 	</object>
 	<object>
+		<name>Document.ЗаявкаНаПрактику.Command.СоздатьМестоИОдобрить</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Constant.ОрганизацияВуза</name>
 		<right>
 			<name>Read</name>

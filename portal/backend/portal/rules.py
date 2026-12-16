@@ -1,6 +1,6 @@
 from django.utils import timezone
 
-from .models import (GRADE_CHOICES, Application, ApplicationStatus, AssignmentStatus, ContractStatus,
+from .models import (GRADE_CHOICES, Application, ApplicationStatus, AssignmentStatus, ContractStatus, Practice,
                      ReportStatus)
 
 GRADE_LABELS = dict(GRADE_CHOICES)
@@ -16,10 +16,28 @@ def can_apply(student, place):
         return False, "Место снято с публикации"
     if place.free_slots <= 0:
         return False, "Свободных мест нет - выберите другое место"
-    if Application.objects.filter(student=student, practice=practice,
-                                  status__in=[ApplicationStatus.NEW, ApplicationStatus.APPROVED]).exists():
+    if has_active_application(student, practice):
         return False, "У вас уже есть заявка на эту практику (на рассмотрении или одобренная)"
     return True, ""
+
+
+def has_active_application(student, practice):
+    return Application.objects.filter(student=student, practice=practice,
+                                      status__in=[ApplicationStatus.NEW, ApplicationStatus.APPROVED]).exists()
+
+
+def open_practice(student):
+    return (Practice.objects.filter(groups=student.group, enrollment_open=True)
+            .order_by("-start_date").first())
+
+
+def can_propose_own(student):
+    practice = open_practice(student)
+    if practice is None:
+        return False, "Запись на практику для вашей группы закрыта", None
+    if has_active_application(student, practice):
+        return False, "У вас уже есть заявка на эту практику (на рассмотрении или одобренная)", practice
+    return True, "", practice
 
 
 def can_upload_report(assignment):
@@ -55,19 +73,20 @@ def checklist(student, assignment, applications):
     if approved or a:
         app = approved
         steps.append(_step("Заявка на место практики", "done",
-                           f"Одобрена: {app.place.organization}, {app.place.title}" if app else "Место назначено кафедрой",
+                           f"Одобрена: {app.target_org()}, {app.target_title()}" if app else "Место назначено кафедрой",
                            app.updated_at if app else None))
     elif latest and latest.status == ApplicationStatus.NEW:
-        steps.append(_step("Заявка на место практики", "current",
-                           f"На рассмотрении: {latest.place.organization}, {latest.place.title}", latest.created_at,
+        what = (f"своё предприятие {latest.company_name}, кафедра проверяет его" if latest.is_own and not latest.place_id
+                else f"{latest.target_org()}, {latest.target_title()}")
+        steps.append(_step("Заявка на место практики", "current", f"На рассмотрении: {what}", latest.created_at,
                            "applications"))
     elif latest and latest.status == ApplicationStatus.REJECTED:
         steps.append(_step("Заявка на место практики", "warn",
                            f"Отклонена: {latest.reject_reason or 'без указания причины'}. Выберите другое место",
                            latest.updated_at, "places"))
     else:
-        steps.append(_step("Заявка на место практики", "todo", "Выберите место в каталоге и подайте заявку",
-                           None, "places"))
+        steps.append(_step("Заявка на место практики", "todo",
+                           "Выберите место в каталоге или предложите своё предприятие", None, "places"))
 
     if a:
         steps.append(_step("Направление на практику", "done",

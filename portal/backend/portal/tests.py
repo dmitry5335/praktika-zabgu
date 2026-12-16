@@ -82,7 +82,8 @@ class ApplicationRuleTests(PortalTestCase):
         self.assertEqual(ev.data["student"], U("st:andreev"))
         self.assertEqual(ev.data["place"], str(p.ext_id))
         self.assertEqual(ev.data["practice"], U("practice:ПИ-23-2026"))
-        self.assertEqual(set(ev.data), {"id", "student", "practice", "place", "comment", "created_at"})
+        self.assertEqual(set(ev.data), {"id", "kind", "student", "practice", "place", "comment", "created_at"})
+        self.assertEqual(ev.data["kind"], "catalog")
 
     def test_duplicate_application_refused(self):
         self.login("andreev")
@@ -150,6 +151,179 @@ class ApplicationRuleTests(PortalTestCase):
         r = self.client.get(f"/places/?org={U('org:' + SIB)}")
         self.assertContains(r, "Веб-разработка на Python")
         self.assertNotContains(r, "Разработка и сопровождение 1С")
+
+
+OWN = {"company_name": "ООО «Забайкальские ИТ-системы»", "company_inn": "7536123456",
+       "company_address": "г. Чита, ул. Профсоюзная, 23", "company_unit": "Отдел внедрения 1С",
+       "supervisor_name": "Николаев Павел Андреевич", "supervisor_position": "Ведущий программист 1С",
+       "supervisor_phone": "+7 914 000-11-22", "supervisor_email": "nikolaev@zabit.ru",
+       "comment": "Договорился о практике сам, предприятие готово принять"}
+
+
+class OwnPlaceTests(PortalTestCase):
+    def propose(self, **changes):
+        data = dict(OWN, **changes)
+        return self.client.post("/places/own/", {k: v for k, v in data.items() if v is not None})
+
+    def test_buttons_and_form_page(self):
+        self.login("andreev")
+        self.assertContains(self.client.get("/places/"), "Предложить своё место")
+        self.assertContains(self.client.get("/applications/"), "Предложить своё место")
+        self.assertContains(self.client.get("/"), "Предложить своё место")
+        r = self.client.get("/places/own/")
+        self.assertEqual(r.status_code, 200)
+        for name in ("company_name", "company_inn", "company_address", "supervisor_name", "consent_letter"):
+            self.assertContains(r, f'name="{name}"')
+
+    def test_propose_creates_application_and_event(self):
+        self.login("andreev")
+        letter = SimpleUploadedFile("Письмо-согласие.pdf", b"%PDF-1.4 letter")
+        r = self.propose(consent_letter=letter)
+        self.assertRedirects(r, "/applications/")
+        app = Application.objects.get(student__user__username="andreev")
+        self.assertEqual((app.kind, app.status, app.place_id), ("own", "new", None))
+        self.assertEqual((app.company_inn, app.supervisor_name), ("7536123456", "Николаев Павел Андреевич"))
+        self.assertEqual(app.practice.ext_id.hex, Practice.objects.get().ext_id.hex)
+        ev = self.last_event("application.created")
+        self.assertEqual((ev.data["id"], ev.data["kind"], ev.data["place"]), (str(app.id), "own", None))
+        c = ev.data["company"]
+        self.assertEqual((c["name"], c["inn"], c["address"], c["unit"]),
+                         (OWN["company_name"], "7536123456", OWN["company_address"], OWN["company_unit"]))
+        self.assertEqual((c["supervisor_position"], c["supervisor_email"]), (OWN["supervisor_position"], OWN["supervisor_email"]))
+        self.assertEqual((c["letter_file_id"], c["letter_file_name"]), (str(app.id), "Письмо-согласие.pdf"))
+        page = self.client.get("/applications/")
+        self.assertContains(page, "ООО «Забайкальские ИТ-системы»")
+        self.assertContains(page, "своё предприятие")
+        self.assertContains(self.client.get("/"), "кафедра проверяет его")
+
+    def test_without_letter_event_has_no_file(self):
+        self.login("belova")
+        self.propose(company_unit="")
+        ev = self.last_event("application.created")
+        self.assertIsNone(ev.data["company"]["letter_file_id"])
+
+    def test_inn_validation(self):
+        self.login("andreev")
+        for bad in ("12345", "75361234ab", "75361234567", "7536 12345"):
+            r = self.propose(company_inn=bad)
+            self.assertEqual(r.status_code, 200, bad)
+            self.assertContains(r, "ИНН должен состоять из 10 цифр")
+        self.assertFalse(Application.objects.exists())
+        self.assertRedirects(self.propose(company_inn="753612345678"), "/applications/")
+        self.assertEqual(Application.objects.get().company_inn, "753612345678")
+
+    def test_required_fields_and_contact(self):
+        self.login("andreev")
+        r = self.propose(company_name="", company_address="", supervisor_name="", supervisor_position="")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(set(r.context["form"].errors),
+                         {"company_name", "company_address", "supervisor_name", "supervisor_position"})
+        r = self.propose(supervisor_phone="", supervisor_email="")
+        self.assertContains(r, "Укажите телефон или e-mail руководителя")
+        r = self.propose(consent_letter=SimpleUploadedFile("letter.exe", b"MZ"))
+        self.assertContains(r, "Допустимые форматы")
+        self.assertFalse(Application.objects.exists())
+        self.assertFalse(OutboxEvent.objects.filter(type="application.created").exists())
+
+    def test_phone_check_and_contact_error_near_fields(self):
+        self.login("andreev")
+        r = self.propose(supervisor_phone="", supervisor_email="")
+        self.assertIn("Укажите телефон или e-mail руководителя", r.context["form"].errors["supervisor_phone"][0])
+        self.assertFalse(r.context["form"].non_field_errors())
+        for bad in ("abc", "12-34", "+7 (914) abc"):
+            r = self.propose(supervisor_phone=bad, supervisor_email="")
+            self.assertIn("supervisor_phone", r.context["form"].errors, bad)
+        self.assertFalse(Application.objects.exists())
+        self.assertRedirects(self.propose(supervisor_phone="+7 (914) 123-45-67", supervisor_email=""), "/applications/")
+
+    def test_pending_application_shown_with_inn(self):
+        self.login("andreev")
+        self.propose()
+        page = self.client.get("/applications/")
+        self.assertContains(page, "ИНН " + OWN["company_inn"])
+        r = self.client.get("/")
+        self.assertContains(r, "Заявка на рассмотрении")
+        self.assertNotContains(r, "Выбор места")
+
+    def test_second_active_application_refused(self):
+        self.login("andreev")
+        self.client.post(f"/places/{self.place(CIFRA).ext_id}/", {"comment": ""})
+        r = self.client.get("/places/own/")
+        self.assertContains(r, "уже есть заявка")
+        r = self.client.get("/places/")
+        self.assertContains(r, '<span class="btn disabled">Предложить своё место</span>', html=True)
+        self.assertNotContains(r, 'href="/places/own/"')
+        self.propose()
+        self.assertEqual(Application.objects.filter(student__user__username="andreev").count(), 1)
+        self.client.logout()
+        self.login("belova")
+        self.propose()
+        self.assertContains(self.client.get(f"/places/{self.place(SIB).ext_id}/"), "уже есть заявка")
+        self.client.post(f"/places/{self.place(SIB).ext_id}/", {"comment": ""})
+        self.assertEqual(Application.objects.filter(student__user__username="belova").count(), 1)
+
+    def test_enrollment_closed_refused(self):
+        Practice.objects.update(enrollment_open=False)
+        self.login("andreev")
+        self.assertContains(self.client.get("/places/own/"), "Запись на практику для вашей группы закрыта")
+        self.propose()
+        self.assertFalse(Application.objects.exists())
+
+    def test_rejected_then_own_allowed(self):
+        self.login("danilov")
+        self.client.post(f"/places/{self.place(SIB).ext_id}/", {"comment": ""})
+        app = Application.objects.get()
+        sync_dicts("applications", [{"id": str(app.id), "status": "rejected", "reject_reason": "Мест нет"}])
+        self.assertRedirects(self.propose(), "/applications/")
+        self.assertEqual(Application.objects.filter(status="new", kind="own").count(), 1)
+
+    def test_decision_from_1c_links_created_place(self):
+        self.login("andreev")
+        self.propose()
+        app = Application.objects.get()
+        org, sup, place = U("org:own"), U("cs:own"), U("place:own")
+        steps = [
+            ("organizations", [{"id": org, "name": OWN["company_name"], "inn": "7536123456",
+                                "address": OWN["company_address"]}]),
+            ("company-supervisors", [{"id": sup, "organization": org, "full_name": OWN["supervisor_name"],
+                                      "position": OWN["supervisor_position"], "login": "org7536123456",
+                                      "password": "Zabit2026!"}]),
+            ("places", [{"id": place, "organization": org, "practice": U("practice:ПИ-23-2026"),
+                         "title": OWN["company_unit"], "slots": 1, "free_slots": 0, "supervisor": sup,
+                         "published": False, "student": U("st:andreev")}]),
+            ("applications", [{"id": str(app.id), "status": "approved", "place": place}]),
+            ("assignments", [{"id": U("asg:andreev"), "application": str(app.id), "number": "НП-0005",
+                              "student": U("st:andreev"), "practice": U("practice:ПИ-23-2026"), "place": place,
+                              "company_supervisor": sup, "status": "assigned"}]),
+        ]
+        for kind, items in steps:
+            code, body = sync_dicts(kind, items)
+            self.assertEqual(code, 200, (kind, body))
+        app.refresh_from_db()
+        p = Place.objects.get(ext_id=place)
+        self.assertEqual((app.status, app.place_id), ("approved", p.pk))
+        self.assertEqual((p.published, p.slots, p.reserved_for.user.username), (False, 1, "andreev"))
+        self.assertEqual(Assignment.objects.get(ext_id=U("asg:andreev")).application_id, app.id)
+        self.client.logout()
+        self.login("belova")
+        self.assertNotContains(self.client.get("/places/"), "Отдел внедрения 1С")
+        self.client.logout()
+        self.login("andreev")
+        page = self.client.get("/applications/")
+        self.assertContains(page, "Отдел внедрения 1С")
+        self.assertContains(page, "Одобрена")
+        self.assertContains(self.client.get("/"), "Одобрена: ООО «Забайкальские ИТ-системы»")
+        self.assertTrue(self.client.login(username="org7536123456", password="Zabit2026!"))
+
+    def test_decision_with_unknown_place_rolled_back(self):
+        self.login("andreev")
+        self.propose()
+        app = Application.objects.get()
+        code, body = sync_dicts("applications", [{"id": str(app.id), "status": "approved", "place": U("place:none")}])
+        self.assertEqual(code, 400)
+        self.assertIn("place", body["message"])
+        app.refresh_from_db()
+        self.assertEqual((app.status, app.place_id), ("new", None))
 
 
 class DiaryTests(PortalTestCase):
@@ -305,6 +479,26 @@ class ReportTests(PortalTestCase):
         rv.file.save("o.pdf", SimpleUploadedFile("o.pdf", b"x"), save=True)
         self.login("belova")
         self.assertEqual(self.client.get(f"/report/file/{rv.id}/").status_code, 404)
+
+
+class BadIdentifierTests(PortalTestCase):
+    def test_student_diary(self):
+        a = self.assign()
+        self.login("andreev")
+        self.assertEqual(self.client.get("/diary/?edit=abc").status_code, 200)
+        self.assertEqual(self.client.get("/diary/?edit=999").status_code, 200)
+        self.assertEqual(self.client.post("/diary/", {"action": "delete", "entry": "abc"}).status_code, 404)
+        self.assertEqual(self.client.post("/diary/", {"entry": "abc", "date": "2026-06-22", "text": "x"}).status_code, 404)
+        self.assertFalse(a.diary.exists())
+
+    def test_company_forms(self):
+        a = self.assign()
+        self.login("kovalev")
+        r = self.client.post(f"/company/assignment/{a.ext_id}/diary/", {"confirm": ["abc", "1"]})
+        self.assertEqual(r.status_code, 302)
+        for bad in ("abc", "00000000-0000-0000-0000-000000000000", ""):
+            r = self.client.post("/company/contracts/", {"contract": bad, "scan": SimpleUploadedFile("a.pdf", b"x")})
+            self.assertEqual(r.status_code, 404, bad)
 
 
 class PagesSmokeTests(PortalTestCase):

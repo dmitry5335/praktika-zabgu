@@ -3,7 +3,7 @@
  "model": "portal.user",
  "pk": 1,
  "fields": {
-  "password": "pbkdf2_sha256$870000$W3tADAaIMNVBcJC2SZbpcy$LpLwPluWGB4aFSTVUqi2N2nJPEY62Uf+enymNczEKbk=",
+  "password": "pbkdf2_sha256$870000$0wQ7Y8DDLHK7O3hJN7vU6M$3ZPWvCJPfHLFQ/mPj9UwK4PwLAFmS6VAsIkXrqhh2Uo=",
   "last_login": null,
   "is_superuser": true,
   "username": "admin",
@@ -12,7 +12,7 @@
   "email": "",
   "is_staff": true,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:18.009Z",
+  "date_joined": "2026-12-16T12:27:02.554Z",
   "role": "",
   "full_name": "Администратор портала",
   "groups": [],
@@ -23,8 +23,8 @@
  "model": "portal.user",
  "pk": 2,
  "fields": {
-  "password": "pbkdf2_sha256$870000$xGE7REr5MhikzvD8hwim7G$AigU/0ln55IJ4D8Dfxkyp79NQvCQR/MNHl39DyJyk2E=",
-  "last_login": "2026-11-27T07:14:15.951Z",
+  "password": "pbkdf2_sha256$870000$m4dE7DdmgTKzPSVZjLiwsm$wSB55eex5QZTIpr6eScXyk96BU6GUC29uNydCDMPyZk=",
+  "last_login": "2026-12-16T12:28:26.624Z",
   "is_superuser": false,
   "username": "kovalev",
   "first_name": "",
@@ -32,7 +32,7 @@
   "email": "kovalev@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:26.887Z",
+  "date_joined": "2026-12-16T12:27:11.494Z",
   "role": "company",
   "full_name": "Ковалёв Сергей Петрович",
   "groups": [],
@@ -43,8 +43,8 @@
  "model": "portal.user",
  "pk": 3,
  "fields": {
-  "password": "pbkdf2_sha256$870000$uiab8W5GypIpw1gCBzKUfw$EDH+exsYJQQbsUzzsCaCGYyodVf4So6CCHsxTpuOwP8=",
-  "last_login": "2026-11-27T07:14:16.292Z",
+  "password": "pbkdf2_sha256$870000$C3CdKxDa9n8TFSQBq1KZIl$tEw8rT/WQJ+03a+j4T3zezPS762JPeWOfdrkssn/qOs=",
+  "last_login": "2026-12-16T12:27:34.117Z",
   "is_superuser": false,
   "username": "lebedeva",
   "first_name": "",
@@ -52,7 +52,7 @@
   "email": "lebedeva@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:26.984Z",
+  "date_joined": "2026-12-16T12:27:11.594Z",
   "role": "company",
   "full_name": "Лебедева Ольга Ивановна",
   "groups": [],
@@ -63,8 +63,8 @@
  "model": "portal.user",
  "pk": 4,
  "fields": {
-  "password": "pbkdf2_sha256$870000$PNyAkamMaELX86CTsYxxmF$pRx5kxVEancm3mnx+5WXicRWPI3ACopeUhAEdiwS/hA=",
-  "last_login": "2026-11-27T07:14:16.742Z",
+  "password": "pbkdf2_sha256$870000$IV15DhByNIPJKiRA94QwGd$Gzz7YXSJzAPzqKqfPpt3cbe0g+bl/u97AwSDhptB7A0=",
+  "last_login": null,
   "is_superuser": false,
   "username": "orlov",
   "first_name": "",
@@ -72,7 +72,7 @@
   "email": "orlov@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.079Z",
+  "date_joined": "2026-12-16T12:27:11.698Z",
   "role": "company",
   "full_name": "Орлов Виктор Павлович",
   "groups": [],
@@ -83,8 +83,8 @@
  "model": "portal.user",
  "pk": 5,
  "fields": {
-  "password": "pbkdf2_sha256$870000$tA0cdM6flkXR6uOmxYXi08$vmP1MY79e8zzMxbITjuJiZJ9JnGlPcMyNHpvzTyFKvc=",
-  "last_login": "2026-11-27T07:14:17.039Z",
+  "password": "pbkdf2_sha256$870000$bg7YI3tW81EEOWYp7EdZtt$xeNtvFq0cM94e3UM5ewxDQjGTJZQvZ0E+2I92qtGA80=",
+  "last_login": null,
   "is_superuser": false,
   "username": "smirnov_k",
   "first_name": "",
@@ -92,7 +92,7 @@
   "email": "smirnov_k@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.174Z",
+  "date_joined": "2026-12-16T12:27:11.798Z",
   "role": "company",
   "full_name": "Смирнов Алексей Николаевич",
   "groups": [],
@@ -103,8 +103,8 @@
  "model": "portal.user",
  "pk": 6,
  "fields": {
-  "password": "pbkdf2_sha256$870000$UNoQFOiAWIZ75fN3sMOW8m$8yS1gk4ztg0QJ5PfCwb5KXa98XFWCt+lthLF2J5ZKLs=",
-  "last_login": "2026-11-27T07:14:12.764Z",
+  "password": "pbkdf2_sha256$870000$JPxic9pEMBQlGTX5Epbq2p$2q4BgXGHJ+T7XDbNY3j9l6+qt+zDDwg+CkZ9mNf34UA=",
+  "last_login": "2026-12-16T12:28:55.154Z",
   "is_superuser": false,
   "username": "andreev",
   "first_name": "",
@@ -112,7 +112,7 @@
   "email": "andreev@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.361Z",
+  "date_joined": "2026-12-16T12:27:11.997Z",
   "role": "student",
   "full_name": "Андреев Илья Сергеевич",
   "groups": [],
@@ -123,8 +123,8 @@
  "model": "portal.user",
  "pk": 7,
  "fields": {
-  "password": "pbkdf2_sha256$870000$dkYipI7okPQQUz6ZL0XRD9$E7v1mQ75pevynumiPogdVXiwDYNg4r9ZliVVvbWw8NI=",
-  "last_login": "2026-11-27T07:14:13.397Z",
+  "password": "pbkdf2_sha256$870000$Rxzu18vnc0gD9OK32TSAuS$qAZXXlbQbpm0w4/1D3pMhfvX07EnrPbCALp9sgY/ue0=",
+  "last_login": "2026-12-16T12:27:26.423Z",
   "is_superuser": false,
   "username": "belova",
   "first_name": "",
@@ -132,7 +132,7 @@
   "email": "belova@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.457Z",
+  "date_joined": "2026-12-16T12:27:12.097Z",
   "role": "student",
   "full_name": "Белова Анна Олеговна",
   "groups": [],
@@ -143,8 +143,8 @@
  "model": "portal.user",
  "pk": 8,
  "fields": {
-  "password": "pbkdf2_sha256$870000$Fpn0qWZAx7R0Um9tIickxx$pMk2IDlaD4v7lKP9qwx1PoHg2R720zyielG54NeIP2s=",
-  "last_login": "2026-11-27T07:14:13.977Z",
+  "password": "pbkdf2_sha256$870000$4iiQDPTsp6txDMuPwuQS1k$5nxFLVI5PclqRiGOEg9VSnOvAfsDhH285QhwiBLq2js=",
+  "last_login": "2026-12-16T12:27:41.106Z",
   "is_superuser": false,
   "username": "voronov",
   "first_name": "",
@@ -152,7 +152,7 @@
   "email": "voronov@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.549Z",
+  "date_joined": "2026-12-16T12:27:12.195Z",
   "role": "student",
   "full_name": "Воронов Кирилл Дмитриевич",
   "groups": [],
@@ -163,8 +163,8 @@
  "model": "portal.user",
  "pk": 9,
  "fields": {
-  "password": "pbkdf2_sha256$870000$VSWS7Z8nqUolFJ6uEtybYa$jV8KEkgJn/FTR+bpRMIwmAAs6ytu2Ii9PWNiUoLnkDg=",
-  "last_login": "2026-11-27T07:14:14.477Z",
+  "password": "pbkdf2_sha256$870000$fsIAAUH3MqWX9CH3BmGKKt$HoS56+PKIQtaw4epulo4UBB4510tlmbix8aFk3Q/OoQ=",
+  "last_login": "2026-12-16T12:29:18.028Z",
   "is_superuser": false,
   "username": "grigorieva",
   "first_name": "",
@@ -172,7 +172,7 @@
   "email": "grigorieva@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.643Z",
+  "date_joined": "2026-12-16T12:27:12.291Z",
   "role": "student",
   "full_name": "Григорьева Мария Андреевна",
   "groups": [],
@@ -183,8 +183,8 @@
  "model": "portal.user",
  "pk": 10,
  "fields": {
-  "password": "pbkdf2_sha256$870000$Ak2TjYWY7ch83LoWkZCRAK$Qd8km93n/Y9UNnW2sF2bZHXNdnRgcddkfeTX/tSol6c=",
-  "last_login": "2026-11-27T07:14:14.943Z",
+  "password": "pbkdf2_sha256$870000$GQgVUB6lnSLL82FB4Xk0Q6$fhBp4bKXPF/mHBxsp1SupnyB31pRjwNqRLL2vHKM/vs=",
+  "last_login": "2026-12-16T12:27:52.087Z",
   "is_superuser": false,
   "username": "danilov",
   "first_name": "",
@@ -192,7 +192,7 @@
   "email": "danilov@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.737Z",
+  "date_joined": "2026-12-16T12:27:12.388Z",
   "role": "student",
   "full_name": "Данилов Артём Игоревич",
   "groups": [],
@@ -203,8 +203,8 @@
  "model": "portal.user",
  "pk": 11,
  "fields": {
-  "password": "pbkdf2_sha256$870000$LysL8o4HexSbl4ZUjXlOTF$dKnIsHdtTpAEpgrztjdO5HKKRmhkeJHVcTZ8xRPYCWI=",
-  "last_login": "2026-11-27T07:14:15.456Z",
+  "password": "pbkdf2_sha256$870000$pRAHznlkDzf7NqXjZH3hBa$t5wMyJotdR7DCing4iY0vHUCXU77gx+6RAOXd3B7dY0=",
+  "last_login": "2026-12-16T12:29:43.395Z",
   "is_superuser": false,
   "username": "egorova",
   "first_name": "",
@@ -212,9 +212,29 @@
   "email": "egorova@example.com",
   "is_staff": false,
   "is_active": true,
-  "date_joined": "2026-11-24T10:46:27.830Z",
+  "date_joined": "2026-12-16T12:27:12.486Z",
   "role": "student",
   "full_name": "Егорова Полина Викторовна",
+  "groups": [],
+  "user_permissions": []
+ }
+},
+{
+ "model": "portal.user",
+ "pk": 12,
+ "fields": {
+  "password": "pbkdf2_sha256$870000$nPw01vGu3rQ8mRbrTAU08B$s64+eB6tPO/1hHDnBBmK7I91IVkhUehZ4drj/DxroZw=",
+  "last_login": "2026-12-16T12:29:35.411Z",
+  "is_superuser": false,
+  "username": "org7536123456",
+  "first_name": "",
+  "last_name": "",
+  "email": "nikolaev@example.com",
+  "is_staff": false,
+  "is_active": true,
+  "date_joined": "2026-12-16T12:29:30.777Z",
+  "role": "company",
+  "full_name": "Николаев Павел Андреевич",
   "groups": [],
   "user_permissions": []
  }
@@ -223,8 +243,8 @@
  "model": "portal.group",
  "pk": 1,
  "fields": {
-  "ext_id": "4b560272-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.803Z",
+  "ext_id": "0358a6e4-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.382Z",
   "name": "ПИ-23",
   "direction": "09.03.03 Прикладная информатика",
   "profile": "Прикладная информатика в экономике",
@@ -235,11 +255,9 @@
  "model": "portal.student",
  "pk": 1,
  "fields": {
-  "ext_id": "4b560274-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.454Z",
-  "user": [
-   "andreev"
-  ],
+  "ext_id": "0358a6e6-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.094Z",
+  "user": 6,
   "full_name": "Андреев Илья Сергеевич",
   "group": 1,
   "record_book": "2301001",
@@ -251,11 +269,9 @@
  "model": "portal.student",
  "pk": 2,
  "fields": {
-  "ext_id": "4b560275-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.547Z",
-  "user": [
-   "belova"
-  ],
+  "ext_id": "0358a6e7-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.192Z",
+  "user": 7,
   "full_name": "Белова Анна Олеговна",
   "group": 1,
   "record_book": "2301002",
@@ -267,11 +283,9 @@
  "model": "portal.student",
  "pk": 3,
  "fields": {
-  "ext_id": "4b560276-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.641Z",
-  "user": [
-   "voronov"
-  ],
+  "ext_id": "0358a6e8-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.288Z",
+  "user": 8,
   "full_name": "Воронов Кирилл Дмитриевич",
   "group": 1,
   "record_book": "2301003",
@@ -283,11 +297,9 @@
  "model": "portal.student",
  "pk": 4,
  "fields": {
-  "ext_id": "4b560277-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.734Z",
-  "user": [
-   "grigorieva"
-  ],
+  "ext_id": "0358a6e9-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.385Z",
+  "user": 9,
   "full_name": "Григорьева Мария Андреевна",
   "group": 1,
   "record_book": "2301004",
@@ -299,11 +311,9 @@
  "model": "portal.student",
  "pk": 5,
  "fields": {
-  "ext_id": "4b560278-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.828Z",
-  "user": [
-   "danilov"
-  ],
+  "ext_id": "0358a6ea-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.483Z",
+  "user": 10,
   "full_name": "Данилов Артём Игоревич",
   "group": 1,
   "record_book": "2301005",
@@ -315,11 +325,9 @@
  "model": "portal.student",
  "pk": 6,
  "fields": {
-  "ext_id": "4b560279-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:48:21.422Z",
-  "user": [
-   "egorova"
-  ],
+  "ext_id": "0358a6eb-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:29:11.648Z",
+  "user": 11,
   "full_name": "Егорова Полина Викторовна",
   "group": 1,
   "record_book": "2301006",
@@ -331,8 +339,8 @@
  "model": "portal.organization",
  "pk": 1,
  "fields": {
-  "ext_id": "4b56027c-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.834Z",
+  "ext_id": "0358a6ee-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.424Z",
   "name": "ООО «Цифровые решения»",
   "inn": "7536101010",
   "address": "г. Чита, ул. Ленина, 1",
@@ -344,8 +352,8 @@
  "model": "portal.organization",
  "pk": 2,
  "fields": {
-  "ext_id": "4b560280-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.836Z",
+  "ext_id": "0358a6f2-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.426Z",
   "name": "ООО «Сибирский интегратор»",
   "inn": "7536202020",
   "address": "г. Чита, ул. Бабушкина, 52",
@@ -357,8 +365,8 @@
  "model": "portal.organization",
  "pk": 3,
  "fields": {
-  "ext_id": "4b560283-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.837Z",
+  "ext_id": "0358a6f5-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.427Z",
   "name": "МАУ «Городской информационный центр»",
   "inn": "7536303030",
   "address": "г. Чита, ул. Амурская, 91",
@@ -370,8 +378,8 @@
  "model": "portal.organization",
  "pk": 4,
  "fields": {
-  "ext_id": "4b560287-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.839Z",
+  "ext_id": "0358a6f9-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.429Z",
   "name": "ЗабГУ, кафедра ПИМ",
   "inn": "7536404040",
   "address": "г. Чита, ул. Александро-Заводская, 30",
@@ -380,14 +388,25 @@
  }
 },
 {
+ "model": "portal.organization",
+ "pk": 5,
+ "fields": {
+  "ext_id": "556bb157-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:29:30.742Z",
+  "name": "ООО «Забайкальские ИТ-системы»",
+  "inn": "7536123456",
+  "address": "г. Чита, ул. Профсоюзная, 23",
+  "phone": "",
+  "email": ""
+ }
+},
+{
  "model": "portal.companysupervisor",
  "pk": 1,
  "fields": {
-  "ext_id": "4b56027d-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.982Z",
-  "user": [
-   "kovalev"
-  ],
+  "ext_id": "0358a6ef-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.591Z",
+  "user": 2,
   "organization": 1,
   "full_name": "Ковалёв Сергей Петрович",
   "position": "начальник отдела разработки",
@@ -399,11 +418,9 @@
  "model": "portal.companysupervisor",
  "pk": 2,
  "fields": {
-  "ext_id": "4b560281-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.076Z",
-  "user": [
-   "lebedeva"
-  ],
+  "ext_id": "0358a6f3-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.694Z",
+  "user": 3,
   "organization": 2,
   "full_name": "Лебедева Ольга Ивановна",
   "position": "руководитель группы",
@@ -415,11 +432,9 @@
  "model": "portal.companysupervisor",
  "pk": 3,
  "fields": {
-  "ext_id": "4b560284-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.171Z",
-  "user": [
-   "orlov"
-  ],
+  "ext_id": "0358a6f6-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.795Z",
+  "user": 4,
   "organization": 3,
   "full_name": "Орлов Виктор Павлович",
   "position": "начальник ИТ-отдела",
@@ -431,11 +446,9 @@
  "model": "portal.companysupervisor",
  "pk": 4,
  "fields": {
-  "ext_id": "4b560288-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:27.265Z",
-  "user": [
-   "smirnov_k"
-  ],
+  "ext_id": "0358a6fa-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.894Z",
+  "user": 5,
   "organization": 4,
   "full_name": "Смирнов Алексей Николаевич",
   "position": "старший преподаватель (профильное подразделение)",
@@ -444,11 +457,25 @@
  }
 },
 {
+ "model": "portal.companysupervisor",
+ "pk": 5,
+ "fields": {
+  "ext_id": "556bb158-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:29:30.872Z",
+  "user": 12,
+  "organization": 5,
+  "full_name": "Николаев Павел Андреевич",
+  "position": "ведущий программист 1С",
+  "phone": "+79140012233",
+  "email": "nikolaev@example.com"
+ }
+},
+{
  "model": "portal.universitysupervisor",
  "pk": 1,
  "fields": {
-  "ext_id": "4b56027a-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.865Z",
+  "ext_id": "0358a6ec-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.446Z",
   "full_name": "Петрова Наталья Викторовна",
   "position": "доцент кафедры ПИМ",
   "email": "petrova@example.com"
@@ -458,8 +485,8 @@
  "model": "portal.universitysupervisor",
  "pk": 2,
  "fields": {
-  "ext_id": "4b56027b-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:26.866Z",
+  "ext_id": "0358a6ed-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:11.448Z",
   "full_name": "Смирнов Алексей Николаевич",
   "position": "старший преподаватель кафедры ПИМ",
   "email": "smirnov@example.com"
@@ -469,8 +496,8 @@
  "model": "portal.practice",
  "pk": 1,
  "fields": {
-  "ext_id": "4b560273-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:28.014Z",
+  "ext_id": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.645Z",
   "name": "Производственная практика ПИ-23, 2026",
   "kind": "production",
   "type": "технологическая (проектно-технологическая)",
@@ -489,8 +516,8 @@
  "model": "portal.place",
  "pk": 1,
  "fields": {
-  "ext_id": "4b56027e-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:47:29.712Z",
+  "ext_id": "0358a6f0-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:28:18.886Z",
   "organization": 1,
   "practice": 1,
   "title": "Разработка и сопровождение 1С",
@@ -499,15 +526,16 @@
   "slots": 3,
   "free_slots": 2,
   "supervisor": 1,
-  "published": true
+  "published": true,
+  "reserved_for": null
  }
 },
 {
  "model": "portal.place",
  "pk": 2,
  "fields": {
-  "ext_id": "4b560282-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:47:19.614Z",
+  "ext_id": "0358a6f4-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:28:08.497Z",
   "organization": 2,
   "practice": 1,
   "title": "Веб-разработка на Python",
@@ -516,15 +544,16 @@
   "slots": 2,
   "free_slots": 0,
   "supervisor": 2,
-  "published": true
+  "published": true,
+  "reserved_for": null
  }
 },
 {
  "model": "portal.place",
  "pk": 3,
  "fields": {
-  "ext_id": "4b560285-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:28.061Z",
+  "ext_id": "0358a6f7-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.680Z",
   "organization": 3,
   "practice": 1,
   "title": "Техническая поддержка и администрирование",
@@ -533,15 +562,16 @@
   "slots": 2,
   "free_slots": 2,
   "supervisor": 3,
-  "published": true
+  "published": true,
+  "reserved_for": null
  }
 },
 {
  "model": "portal.place",
  "pk": 4,
  "fields": {
-  "ext_id": "4b560289-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:47:00.211Z",
+  "ext_id": "0358a6fb-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:48.134Z",
   "organization": 4,
   "practice": 1,
   "title": "Разработка учебных программных средств",
@@ -550,15 +580,34 @@
   "slots": 1,
   "free_slots": 0,
   "supervisor": 4,
-  "published": true
+  "published": true,
+  "reserved_for": null
+ }
+},
+{
+ "model": "portal.place",
+ "pk": 5,
+ "fields": {
+  "ext_id": "556bb159-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:29:30.906Z",
+  "organization": 5,
+  "practice": 1,
+  "title": "Отдел внедрения 1С",
+  "description": "Предприятие готово принять на практику, письмо-согласие прилагаю",
+  "address": "г. Чита, ул. Профсоюзная, 23",
+  "slots": 1,
+  "free_slots": 0,
+  "supervisor": 5,
+  "published": false,
+  "reserved_for": 4
  }
 },
 {
  "model": "portal.contract",
  "pk": 1,
  "fields": {
-  "ext_id": "4b56027f-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:28.083Z",
+  "ext_id": "0358a6f1-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.716Z",
   "number": "ПП-0007",
   "date": "2026-05-20",
   "organization": 1,
@@ -574,8 +623,8 @@
  "model": "portal.contract",
  "pk": 2,
  "fields": {
-  "ext_id": "4b560286-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:28.086Z",
+  "ext_id": "0358a6f8-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.718Z",
   "number": "ПП-0005",
   "date": "2026-04-15",
   "organization": 3,
@@ -591,8 +640,8 @@
  "model": "portal.contract",
  "pk": 3,
  "fields": {
-  "ext_id": "4b56028a-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:28.088Z",
+  "ext_id": "0358a6fc-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:12.720Z",
   "number": "ПП-0001",
   "date": "2026-01-12",
   "organization": 4,
@@ -608,110 +657,218 @@
  "model": "portal.contract",
  "pk": 4,
  "fields": {
-  "ext_id": "5610291f-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:46:50.209Z",
+  "ext_id": "0ea1e455-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:27:36.179Z",
   "number": "ПП-0008",
-  "date": "2026-11-24",
+  "date": "2026-12-16",
   "organization": 2,
   "start_date": "2026-01-01",
   "end_date": "2026-12-31",
   "status": "active",
-  "scan": "contracts/5610291f-e7f4-11f1-ba0f-010101010000.pdf",
+  "scan": "contracts/0ea1e455-f94c-11f1-ba16-dc567bcf432c.pdf",
   "scan_name": "Договор_ПП_Сибирский_интегратор_скан.pdf",
-  "scan_uploaded_at": "2026-11-24T10:46:48.422Z"
+  "scan_uploaded_at": "2026-12-16T12:27:34.216Z"
  }
 },
 {
- "model": "portal.application",
- "pk": "06a481d9-c14b-4d9f-859e-4d2c396af40a",
+ "model": "portal.contract",
+ "pk": 5,
  "fields": {
-  "student": 3,
-  "practice": 1,
-  "place": 4,
-  "comment": "",
-  "status": "approved",
-  "reject_reason": "",
-  "created_at": "2026-11-24T10:46:55.003Z",
-  "updated_at": "2026-11-24T10:47:00.230Z"
+  "ext_id": "556bb15a-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:29:30.946Z",
+  "number": "ПП-0009",
+  "date": "2026-12-16",
+  "organization": 5,
+  "start_date": "2026-01-01",
+  "end_date": "2026-12-31",
+  "status": "signing",
+  "scan": "",
+  "scan_name": "",
+  "scan_uploaded_at": null
  }
 },
 {
  "model": "portal.application",
- "pk": "371be92c-44b0-4c70-985d-2d3eeff30222",
+ "pk": "08a5a124-f2f2-4a2d-84fa-c60524b66a5f",
  "fields": {
   "student": 5,
   "practice": 1,
+  "kind": "catalog",
   "place": 3,
+  "company_name": "",
+  "company_inn": "",
+  "company_address": "",
+  "company_unit": "",
+  "supervisor_name": "",
+  "supervisor_position": "",
+  "supervisor_phone": "",
+  "supervisor_email": "",
+  "consent_letter": "",
+  "consent_name": "",
   "comment": "",
   "status": "rejected",
   "reject_reason": "Места на предприятии закончились, выберите другое",
-  "created_at": "2026-11-24T10:47:04.010Z",
-  "updated_at": "2026-11-24T10:47:10.272Z"
+  "created_at": "2026-12-16T12:27:52.150Z",
+  "updated_at": "2026-12-16T12:27:58.830Z"
  }
 },
 {
  "model": "portal.application",
- "pk": "56340889-dd70-4ba9-b65d-474e328ed0ff",
- "fields": {
-  "student": 5,
-  "practice": 1,
-  "place": 2,
-  "comment": "Выбрал другое место",
-  "status": "approved",
-  "reject_reason": "",
-  "created_at": "2026-11-24T10:47:12.184Z",
-  "updated_at": "2026-11-24T10:47:19.635Z"
- }
-},
-{
- "model": "portal.application",
- "pk": "61da74a6-9683-43b7-8097-9c656588473a",
- "fields": {
-  "student": 1,
-  "practice": 1,
-  "place": 1,
-  "comment": "Хочу заниматься 1С",
-  "status": "approved",
-  "reject_reason": "",
-  "created_at": "2026-11-24T10:46:30.180Z",
-  "updated_at": "2026-11-24T10:46:38.218Z"
- }
-},
-{
- "model": "portal.application",
- "pk": "a5c957ed-1e41-49e6-a9fb-a4417d951225",
+ "pk": "43a98dac-cf0f-48ef-be0b-78449098ba2d",
  "fields": {
   "student": 2,
   "practice": 1,
+  "kind": "catalog",
   "place": 2,
+  "company_name": "",
+  "company_inn": "",
+  "company_address": "",
+  "company_unit": "",
+  "supervisor_name": "",
+  "supervisor_position": "",
+  "supervisor_phone": "",
+  "supervisor_email": "",
+  "consent_letter": "",
+  "consent_name": "",
   "comment": "Интересна веб-разработка",
   "status": "approved",
   "reject_reason": "",
-  "created_at": "2026-11-24T10:46:40.998Z",
-  "updated_at": "2026-11-24T10:46:46.269Z"
+  "created_at": "2026-12-16T12:27:26.506Z",
+  "updated_at": "2026-12-16T12:27:32.050Z"
  }
 },
 {
  "model": "portal.application",
- "pk": "cc8da30f-1db2-4425-91bc-3f2ca00eb976",
+ "pk": "54c52785-31a6-44a7-84ee-68f74d90679d",
+ "fields": {
+  "student": 5,
+  "practice": 1,
+  "kind": "catalog",
+  "place": 2,
+  "company_name": "",
+  "company_inn": "",
+  "company_address": "",
+  "company_unit": "",
+  "supervisor_name": "",
+  "supervisor_position": "",
+  "supervisor_phone": "",
+  "supervisor_email": "",
+  "consent_letter": "",
+  "consent_name": "",
+  "comment": "Выбрал другое место",
+  "status": "approved",
+  "reject_reason": "",
+  "created_at": "2026-12-16T12:28:00.781Z",
+  "updated_at": "2026-12-16T12:28:08.542Z"
+ }
+},
+{
+ "model": "portal.application",
+ "pk": "7aeb34ec-6d21-46a4-b345-420ebe3017cd",
  "fields": {
   "student": 6,
   "practice": 1,
+  "kind": "catalog",
   "place": 1,
+  "company_name": "",
+  "company_inn": "",
+  "company_address": "",
+  "company_unit": "",
+  "supervisor_name": "",
+  "supervisor_position": "",
+  "supervisor_phone": "",
+  "supervisor_email": "",
+  "consent_letter": "",
+  "consent_name": "",
   "comment": "",
   "status": "withdrawn",
   "reject_reason": "",
-  "created_at": "2026-11-24T10:47:04.214Z",
-  "updated_at": "2026-11-24T10:47:04.986Z"
+  "created_at": "2026-12-16T12:27:52.390Z",
+  "updated_at": "2026-12-16T12:27:53.202Z"
+ }
+},
+{
+ "model": "portal.application",
+ "pk": "7dfe2f5d-b52e-4bcf-985e-a574362ccbfd",
+ "fields": {
+  "student": 3,
+  "practice": 1,
+  "kind": "catalog",
+  "place": 4,
+  "company_name": "",
+  "company_inn": "",
+  "company_address": "",
+  "company_unit": "",
+  "supervisor_name": "",
+  "supervisor_position": "",
+  "supervisor_phone": "",
+  "supervisor_email": "",
+  "consent_letter": "",
+  "consent_name": "",
+  "comment": "",
+  "status": "approved",
+  "reject_reason": "",
+  "created_at": "2026-12-16T12:27:41.202Z",
+  "updated_at": "2026-12-16T12:27:48.160Z"
+ }
+},
+{
+ "model": "portal.application",
+ "pk": "898c31e2-1dc5-4adc-84bd-1e53578d89c0",
+ "fields": {
+  "student": 1,
+  "practice": 1,
+  "kind": "catalog",
+  "place": 1,
+  "company_name": "",
+  "company_inn": "",
+  "company_address": "",
+  "company_unit": "",
+  "supervisor_name": "",
+  "supervisor_position": "",
+  "supervisor_phone": "",
+  "supervisor_email": "",
+  "consent_letter": "",
+  "consent_name": "",
+  "comment": "Хочу заниматься 1С",
+  "status": "approved",
+  "reject_reason": "",
+  "created_at": "2026-12-16T12:27:15.185Z",
+  "updated_at": "2026-12-16T12:27:23.551Z"
+ }
+},
+{
+ "model": "portal.application",
+ "pk": "daf24a85-b480-41f2-94d9-40169c34209d",
+ "fields": {
+  "student": 4,
+  "practice": 1,
+  "kind": "own",
+  "place": 5,
+  "company_name": "ООО «Забайкальские ИТ-системы»",
+  "company_inn": "7536123456",
+  "company_address": "г. Чита, ул. Профсоюзная, 23",
+  "company_unit": "Отдел внедрения 1С",
+  "supervisor_name": "Николаев Павел Андреевич",
+  "supervisor_position": "ведущий программист 1С",
+  "supervisor_phone": "+79140012233",
+  "supervisor_email": "nikolaev@example.com",
+  "consent_letter": "consent/daf24a85-b480-41f2-94d9-40169c34209d.pdf",
+  "consent_name": "Письмо-согласие ИТ-системы.pdf",
+  "comment": "Предприятие готово принять на практику, письмо-согласие прилагаю",
+  "status": "approved",
+  "reject_reason": "",
+  "created_at": "2026-12-16T12:29:18.156Z",
+  "updated_at": "2026-12-16T12:29:30.980Z"
  }
 },
 {
  "model": "portal.assignment",
  "pk": 1,
  "fields": {
-  "ext_id": "5146ad06-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:48:03.225Z",
-  "application": "61da74a6-9683-43b7-8097-9c656588473a",
+  "ext_id": "099963b4-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:28:53.149Z",
+  "application": "898c31e2-1dc5-4adc-84bd-1e53578d89c0",
   "number": "НП-0001",
   "student": 1,
   "practice": 1,
@@ -733,9 +890,9 @@
  "model": "portal.assignment",
  "pk": 2,
  "fields": {
-  "ext_id": "56102920-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:47:29.781Z",
-  "application": "a5c957ed-1e41-49e6-a9fb-a4417d951225",
+  "ext_id": "0ea1e456-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:28:18.934Z",
+  "application": "43a98dac-cf0f-48ef-be0b-78449098ba2d",
   "number": "НП-0002",
   "student": 2,
   "practice": 1,
@@ -757,9 +914,9 @@
  "model": "portal.assignment",
  "pk": 3,
  "fields": {
-  "ext_id": "5e63d918-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:47:29.787Z",
-  "application": "06a481d9-c14b-4d9f-859e-4d2c396af40a",
+  "ext_id": "1839801f-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:28:18.940Z",
+  "application": "7dfe2f5d-b52e-4bcf-985e-a574362ccbfd",
   "number": "НП-0003",
   "student": 3,
   "practice": 1,
@@ -781,9 +938,9 @@
  "model": "portal.assignment",
  "pk": 4,
  "fields": {
-  "ext_id": "69e42a20-e7f4-11f1-ba0f-010101010000",
-  "synced_at": "2026-11-24T10:47:29.793Z",
-  "application": "56340889-dd70-4ba9-b65d-474e328ed0ff",
+  "ext_id": "2466d45e-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:28:18.946Z",
+  "application": "54c52785-31a6-44a7-84ee-68f74d90679d",
   "number": "НП-0004",
   "student": 5,
   "practice": 1,
@@ -802,98 +959,122 @@
  }
 },
 {
- "model": "portal.diaryentry",
- "pk": "38b1a308-3eb3-4890-829f-a26da58d6e13",
+ "model": "portal.assignment",
+ "pk": 5,
  "fields": {
-  "assignment": 1,
-  "date": "2026-06-25",
-  "text": "Настройка отборов и условного оформления отчёта, тестирование",
-  "confirmed": true,
-  "confirmed_at": "2026-11-24T10:47:37.449Z"
+  "ext_id": "556bb15b-f94c-11f1-ba16-dc567bcf432c",
+  "synced_at": "2026-12-16T12:29:31.007Z",
+  "application": "daf24a85-b480-41f2-94d9-40169c34209d",
+  "number": "НП-0005",
+  "student": 4,
+  "practice": 1,
+  "place": 5,
+  "contract": 5,
+  "university_supervisor": 1,
+  "company_supervisor": 5,
+  "task": "",
+  "task_approved": false,
+  "order_number": "",
+  "order_date": null,
+  "order_signed": false,
+  "status": "assigned",
+  "grade": null,
+  "defense_date": null
  }
 },
 {
  "model": "portal.diaryentry",
- "pk": "680554c9-d4e2-4c4e-a1ab-b87235131c34",
- "fields": {
-  "assignment": 1,
-  "date": "2026-06-22",
-  "text": "Инструктаж по охране труда, знакомство с отделом разработки",
-  "confirmed": true,
-  "confirmed_at": "2026-11-24T10:47:37.449Z"
- }
-},
-{
- "model": "portal.diaryentry",
- "pk": "a59bfc45-3bbf-4751-aa79-6402ef766037",
- "fields": {
-  "assignment": 1,
-  "date": "2026-06-24",
-  "text": "Разработка схемы компоновки данных для отчёта по продажам",
-  "confirmed": true,
-  "confirmed_at": "2026-11-24T10:47:37.449Z"
- }
-},
-{
- "model": "portal.diaryentry",
- "pk": "c6f75d4e-f2cb-4f39-a472-13da0cbfae36",
+ "pk": "08c1ff2a-1868-4a29-8f6d-97e1da22544f",
  "fields": {
   "assignment": 1,
   "date": "2026-06-23",
   "text": "Изучение структуры конфигурации предприятия и регламентов разработки",
   "confirmed": true,
-  "confirmed_at": "2026-11-24T10:47:37.449Z"
+  "confirmed_at": "2026-12-16T12:28:26.733Z"
  }
 },
 {
  "model": "portal.diaryentry",
- "pk": "fb97282f-6fb7-41e0-b446-6c43cac26589",
+ "pk": "29fe7944-3564-4eea-8033-3d713b8955a1",
+ "fields": {
+  "assignment": 1,
+  "date": "2026-06-24",
+  "text": "Разработка схемы компоновки данных для отчёта по продажам",
+  "confirmed": true,
+  "confirmed_at": "2026-12-16T12:28:26.733Z"
+ }
+},
+{
+ "model": "portal.diaryentry",
+ "pk": "33a3dd9f-353f-4c1f-a9a1-c424f551561a",
+ "fields": {
+  "assignment": 1,
+  "date": "2026-06-25",
+  "text": "Настройка отборов и условного оформления отчёта, тестирование",
+  "confirmed": true,
+  "confirmed_at": "2026-12-16T12:28:26.733Z"
+ }
+},
+{
+ "model": "portal.diaryentry",
+ "pk": "4e7820e7-c052-4ad0-b6a5-7311557be98b",
  "fields": {
   "assignment": 1,
   "date": "2026-06-26",
   "text": "Подготовка описания отчёта, согласование с руководителем",
   "confirmed": true,
-  "confirmed_at": "2026-11-24T10:47:37.449Z"
+  "confirmed_at": "2026-12-16T12:28:26.733Z"
+ }
+},
+{
+ "model": "portal.diaryentry",
+ "pk": "795d0baa-edc6-4bba-aa28-79f572a8af1e",
+ "fields": {
+  "assignment": 1,
+  "date": "2026-06-22",
+  "text": "Инструктаж по охране труда, знакомство с отделом разработки",
+  "confirmed": true,
+  "confirmed_at": "2026-12-16T12:28:26.733Z"
  }
 },
 {
  "model": "portal.review",
- "pk": "149f36ec-b099-44cd-92f5-a533e0f7b388",
+ "pk": "9811ef9a-b695-4460-9a56-2691d333ac6d",
  "fields": {
   "assignment": 1,
   "supervisor": 1,
   "text": "Андреев И. С. за время практики показал хорошую теоретическую подготовку, самостоятельно разработал отчёт на СКД и обмен данными с сайтом. Задания выполнял в срок, замечаний по дисциплине нет. Рекомендуемая оценка - «отлично».",
   "recommended_grade": 5,
-  "submitted_at": "2026-11-24T10:47:37.529Z"
+  "submitted_at": "2026-12-16T12:28:26.811Z"
  }
 },
 {
  "model": "portal.reportversion",
- "pk": "55675e87-babe-4d9f-be25-267e4b770845",
+ "pk": "5c4c0a16-77a8-430c-992b-c25b962cb0d2",
  "fields": {
   "assignment": 1,
   "version": 1,
-  "file": "reports/2026/55675e87-babe-4d9f-be25-267e4b770845.pdf",
+  "file": "reports/2026/5c4c0a16-77a8-430c-992b-c25b962cb0d2.pdf",
   "file_name": "Отчёт_по_практике_Андреев_v1.pdf",
-  "uploaded_at": "2026-11-24T10:47:42.797Z",
+  "uploaded_at": "2026-12-16T12:28:32.148Z",
   "status": "rework",
   "comment": "Добавить описание отчёта СКД и скриншоты, оформить список источников по ГОСТ",
-  "reviewed_at": "2026-11-24T10:47:48Z",
+  "reviewed_at": "2026-12-16T12:28:38Z",
   "reviewer": 1
  }
 },
 {
  "model": "portal.reportversion",
- "pk": "9bb0ac93-3d46-4730-8fe4-58f87138c945",
+ "pk": "a9ddb3e7-15bf-4517-a8f1-57aedc0ff08e",
  "fields": {
   "assignment": 1,
   "version": 2,
-  "file": "reports/2026/9bb0ac93-3d46-4730-8fe4-58f87138c945.pdf",
+  "file": "reports/2026/a9ddb3e7-15bf-4517-a8f1-57aedc0ff08e.pdf",
   "file_name": "Отчёт_по_практике_Андреев_v2.pdf",
-  "uploaded_at": "2026-11-24T10:47:52.863Z",
+  "uploaded_at": "2026-12-16T12:28:42.496Z",
   "status": "accepted",
   "comment": "",
-  "reviewed_at": "2026-11-24T10:47:56Z",
+  "reviewed_at": "2026-12-16T12:28:45Z",
   "reviewer": 1
  }
 },
@@ -903,14 +1084,15 @@
  "fields": {
   "type": "application.created",
   "data": {
-   "id": "61da74a6-9683-43b7-8097-9c656588473a",
-   "place": "4b56027e-e7f4-11f1-ba0f-010101010000",
+   "id": "898c31e2-1dc5-4adc-84bd-1e53578d89c0",
+   "kind": "catalog",
+   "place": "0358a6f0-f94c-11f1-ba16-dc567bcf432c",
    "comment": "Хочу заниматься 1С",
-   "student": "4b560274-e7f4-11f1-ba0f-010101010000",
-   "practice": "4b560273-e7f4-11f1-ba0f-010101010000",
-   "created_at": "2026-11-24T19:46:30"
+   "student": "0358a6e6-f94c-11f1-ba16-dc567bcf432c",
+   "practice": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+   "created_at": "2026-12-16T21:27:15"
   },
-  "created_at": "2026-11-24T10:46:30.180Z",
+  "created_at": "2026-12-16T12:27:15.186Z",
   "delivered": true
  }
 },
@@ -920,14 +1102,15 @@
  "fields": {
   "type": "application.created",
   "data": {
-   "id": "a5c957ed-1e41-49e6-a9fb-a4417d951225",
-   "place": "4b560282-e7f4-11f1-ba0f-010101010000",
+   "id": "43a98dac-cf0f-48ef-be0b-78449098ba2d",
+   "kind": "catalog",
+   "place": "0358a6f4-f94c-11f1-ba16-dc567bcf432c",
    "comment": "Интересна веб-разработка",
-   "student": "4b560275-e7f4-11f1-ba0f-010101010000",
-   "practice": "4b560273-e7f4-11f1-ba0f-010101010000",
-   "created_at": "2026-11-24T19:46:40"
+   "student": "0358a6e7-f94c-11f1-ba16-dc567bcf432c",
+   "practice": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+   "created_at": "2026-12-16T21:27:26"
   },
-  "created_at": "2026-11-24T10:46:40.998Z",
+  "created_at": "2026-12-16T12:27:26.506Z",
   "delivered": true
  }
 },
@@ -937,12 +1120,12 @@
  "fields": {
   "type": "contract.signed",
   "data": {
-   "file_id": "5610291f-e7f4-11f1-ba0f-010101010000",
-   "contract": "5610291f-e7f4-11f1-ba0f-010101010000",
+   "file_id": "0ea1e455-f94c-11f1-ba16-dc567bcf432c",
+   "contract": "0ea1e455-f94c-11f1-ba16-dc567bcf432c",
    "file_name": "Договор_ПП_Сибирский_интегратор_скан.pdf",
-   "uploaded_at": "2026-11-24T19:46:48"
+   "uploaded_at": "2026-12-16T21:27:34"
   },
-  "created_at": "2026-11-24T10:46:48.423Z",
+  "created_at": "2026-12-16T12:27:34.217Z",
   "delivered": true
  }
 },
@@ -952,14 +1135,15 @@
  "fields": {
   "type": "application.created",
   "data": {
-   "id": "06a481d9-c14b-4d9f-859e-4d2c396af40a",
-   "place": "4b560289-e7f4-11f1-ba0f-010101010000",
+   "id": "7dfe2f5d-b52e-4bcf-985e-a574362ccbfd",
+   "kind": "catalog",
+   "place": "0358a6fb-f94c-11f1-ba16-dc567bcf432c",
    "comment": "",
-   "student": "4b560276-e7f4-11f1-ba0f-010101010000",
-   "practice": "4b560273-e7f4-11f1-ba0f-010101010000",
-   "created_at": "2026-11-24T19:46:55"
+   "student": "0358a6e8-f94c-11f1-ba16-dc567bcf432c",
+   "practice": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+   "created_at": "2026-12-16T21:27:41"
   },
-  "created_at": "2026-11-24T10:46:55.003Z",
+  "created_at": "2026-12-16T12:27:41.203Z",
   "delivered": true
  }
 },
@@ -969,14 +1153,15 @@
  "fields": {
   "type": "application.created",
   "data": {
-   "id": "371be92c-44b0-4c70-985d-2d3eeff30222",
-   "place": "4b560285-e7f4-11f1-ba0f-010101010000",
+   "id": "08a5a124-f2f2-4a2d-84fa-c60524b66a5f",
+   "kind": "catalog",
+   "place": "0358a6f7-f94c-11f1-ba16-dc567bcf432c",
    "comment": "",
-   "student": "4b560278-e7f4-11f1-ba0f-010101010000",
-   "practice": "4b560273-e7f4-11f1-ba0f-010101010000",
-   "created_at": "2026-11-24T19:47:04"
+   "student": "0358a6ea-f94c-11f1-ba16-dc567bcf432c",
+   "practice": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+   "created_at": "2026-12-16T21:27:52"
   },
-  "created_at": "2026-11-24T10:47:04.011Z",
+  "created_at": "2026-12-16T12:27:52.151Z",
   "delivered": true
  }
 },
@@ -986,14 +1171,15 @@
  "fields": {
   "type": "application.created",
   "data": {
-   "id": "cc8da30f-1db2-4425-91bc-3f2ca00eb976",
-   "place": "4b56027e-e7f4-11f1-ba0f-010101010000",
+   "id": "7aeb34ec-6d21-46a4-b345-420ebe3017cd",
+   "kind": "catalog",
+   "place": "0358a6f0-f94c-11f1-ba16-dc567bcf432c",
    "comment": "",
-   "student": "4b560279-e7f4-11f1-ba0f-010101010000",
-   "practice": "4b560273-e7f4-11f1-ba0f-010101010000",
-   "created_at": "2026-11-24T19:47:04"
+   "student": "0358a6eb-f94c-11f1-ba16-dc567bcf432c",
+   "practice": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+   "created_at": "2026-12-16T21:27:52"
   },
-  "created_at": "2026-11-24T10:47:04.215Z",
+  "created_at": "2026-12-16T12:27:52.391Z",
   "delivered": true
  }
 },
@@ -1003,9 +1189,9 @@
  "fields": {
   "type": "application.withdrawn",
   "data": {
-   "id": "cc8da30f-1db2-4425-91bc-3f2ca00eb976"
+   "id": "7aeb34ec-6d21-46a4-b345-420ebe3017cd"
   },
-  "created_at": "2026-11-24T10:47:04.987Z",
+  "created_at": "2026-12-16T12:27:53.203Z",
   "delivered": true
  }
 },
@@ -1015,14 +1201,15 @@
  "fields": {
   "type": "application.created",
   "data": {
-   "id": "56340889-dd70-4ba9-b65d-474e328ed0ff",
-   "place": "4b560282-e7f4-11f1-ba0f-010101010000",
+   "id": "54c52785-31a6-44a7-84ee-68f74d90679d",
+   "kind": "catalog",
+   "place": "0358a6f4-f94c-11f1-ba16-dc567bcf432c",
    "comment": "Выбрал другое место",
-   "student": "4b560278-e7f4-11f1-ba0f-010101010000",
-   "practice": "4b560273-e7f4-11f1-ba0f-010101010000",
-   "created_at": "2026-11-24T19:47:12"
+   "student": "0358a6ea-f94c-11f1-ba16-dc567bcf432c",
+   "practice": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+   "created_at": "2026-12-16T21:28:00"
   },
-  "created_at": "2026-11-24T10:47:12.185Z",
+  "created_at": "2026-12-16T12:28:00.782Z",
   "delivered": true
  }
 },
@@ -1034,16 +1221,16 @@
   "data": {
    "entries": [
     {
-     "id": "680554c9-d4e2-4c4e-a1ab-b87235131c34",
+     "id": "795d0baa-edc6-4bba-aa28-79f572a8af1e",
      "date": "2026-06-22",
      "text": "Инструктаж по охране труда, знакомство с отделом разработки",
      "confirmed": false,
      "confirmed_at": null
     }
    ],
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c"
   },
-  "created_at": "2026-11-24T10:47:31.832Z",
+  "created_at": "2026-12-16T12:28:21.023Z",
   "delivered": true
  }
 },
@@ -1055,23 +1242,23 @@
   "data": {
    "entries": [
     {
-     "id": "680554c9-d4e2-4c4e-a1ab-b87235131c34",
+     "id": "795d0baa-edc6-4bba-aa28-79f572a8af1e",
      "date": "2026-06-22",
      "text": "Инструктаж по охране труда, знакомство с отделом разработки",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "c6f75d4e-f2cb-4f39-a472-13da0cbfae36",
+     "id": "08c1ff2a-1868-4a29-8f6d-97e1da22544f",
      "date": "2026-06-23",
      "text": "Изучение структуры конфигурации предприятия и регламентов разработки",
      "confirmed": false,
      "confirmed_at": null
     }
    ],
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c"
   },
-  "created_at": "2026-11-24T10:47:31.906Z",
+  "created_at": "2026-12-16T12:28:21.090Z",
   "delivered": true
  }
 },
@@ -1083,30 +1270,30 @@
   "data": {
    "entries": [
     {
-     "id": "680554c9-d4e2-4c4e-a1ab-b87235131c34",
+     "id": "795d0baa-edc6-4bba-aa28-79f572a8af1e",
      "date": "2026-06-22",
      "text": "Инструктаж по охране труда, знакомство с отделом разработки",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "c6f75d4e-f2cb-4f39-a472-13da0cbfae36",
+     "id": "08c1ff2a-1868-4a29-8f6d-97e1da22544f",
      "date": "2026-06-23",
      "text": "Изучение структуры конфигурации предприятия и регламентов разработки",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "a59bfc45-3bbf-4751-aa79-6402ef766037",
+     "id": "29fe7944-3564-4eea-8033-3d713b8955a1",
      "date": "2026-06-24",
      "text": "Разработка схемы компоновки данных для отчёта по продажам",
      "confirmed": false,
      "confirmed_at": null
     }
    ],
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c"
   },
-  "created_at": "2026-11-24T10:47:32.000Z",
+  "created_at": "2026-12-16T12:28:21.153Z",
   "delivered": true
  }
 },
@@ -1118,37 +1305,37 @@
   "data": {
    "entries": [
     {
-     "id": "680554c9-d4e2-4c4e-a1ab-b87235131c34",
+     "id": "795d0baa-edc6-4bba-aa28-79f572a8af1e",
      "date": "2026-06-22",
      "text": "Инструктаж по охране труда, знакомство с отделом разработки",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "c6f75d4e-f2cb-4f39-a472-13da0cbfae36",
+     "id": "08c1ff2a-1868-4a29-8f6d-97e1da22544f",
      "date": "2026-06-23",
      "text": "Изучение структуры конфигурации предприятия и регламентов разработки",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "a59bfc45-3bbf-4751-aa79-6402ef766037",
+     "id": "29fe7944-3564-4eea-8033-3d713b8955a1",
      "date": "2026-06-24",
      "text": "Разработка схемы компоновки данных для отчёта по продажам",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "38b1a308-3eb3-4890-829f-a26da58d6e13",
+     "id": "33a3dd9f-353f-4c1f-a9a1-c424f551561a",
      "date": "2026-06-25",
      "text": "Настройка отборов и условного оформления отчёта, тестирование",
      "confirmed": false,
      "confirmed_at": null
     }
    ],
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c"
   },
-  "created_at": "2026-11-24T10:47:32.094Z",
+  "created_at": "2026-12-16T12:28:21.222Z",
   "delivered": true
  }
 },
@@ -1160,44 +1347,44 @@
   "data": {
    "entries": [
     {
-     "id": "680554c9-d4e2-4c4e-a1ab-b87235131c34",
+     "id": "795d0baa-edc6-4bba-aa28-79f572a8af1e",
      "date": "2026-06-22",
      "text": "Инструктаж по охране труда, знакомство с отделом разработки",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "c6f75d4e-f2cb-4f39-a472-13da0cbfae36",
+     "id": "08c1ff2a-1868-4a29-8f6d-97e1da22544f",
      "date": "2026-06-23",
      "text": "Изучение структуры конфигурации предприятия и регламентов разработки",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "a59bfc45-3bbf-4751-aa79-6402ef766037",
+     "id": "29fe7944-3564-4eea-8033-3d713b8955a1",
      "date": "2026-06-24",
      "text": "Разработка схемы компоновки данных для отчёта по продажам",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "38b1a308-3eb3-4890-829f-a26da58d6e13",
+     "id": "33a3dd9f-353f-4c1f-a9a1-c424f551561a",
      "date": "2026-06-25",
      "text": "Настройка отборов и условного оформления отчёта, тестирование",
      "confirmed": false,
      "confirmed_at": null
     },
     {
-     "id": "fb97282f-6fb7-41e0-b446-6c43cac26589",
+     "id": "4e7820e7-c052-4ad0-b6a5-7311557be98b",
      "date": "2026-06-26",
      "text": "Подготовка описания отчёта, согласование с руководителем",
      "confirmed": false,
      "confirmed_at": null
     }
    ],
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c"
   },
-  "created_at": "2026-11-24T10:47:32.190Z",
+  "created_at": "2026-12-16T12:28:21.308Z",
   "delivered": true
  }
 },
@@ -1209,44 +1396,44 @@
   "data": {
    "entries": [
     {
-     "id": "680554c9-d4e2-4c4e-a1ab-b87235131c34",
+     "id": "795d0baa-edc6-4bba-aa28-79f572a8af1e",
      "date": "2026-06-22",
      "text": "Инструктаж по охране труда, знакомство с отделом разработки",
      "confirmed": true,
-     "confirmed_at": "2026-11-24T19:47:37"
+     "confirmed_at": "2026-12-16T21:28:26"
     },
     {
-     "id": "c6f75d4e-f2cb-4f39-a472-13da0cbfae36",
+     "id": "08c1ff2a-1868-4a29-8f6d-97e1da22544f",
      "date": "2026-06-23",
      "text": "Изучение структуры конфигурации предприятия и регламентов разработки",
      "confirmed": true,
-     "confirmed_at": "2026-11-24T19:47:37"
+     "confirmed_at": "2026-12-16T21:28:26"
     },
     {
-     "id": "a59bfc45-3bbf-4751-aa79-6402ef766037",
+     "id": "29fe7944-3564-4eea-8033-3d713b8955a1",
      "date": "2026-06-24",
      "text": "Разработка схемы компоновки данных для отчёта по продажам",
      "confirmed": true,
-     "confirmed_at": "2026-11-24T19:47:37"
+     "confirmed_at": "2026-12-16T21:28:26"
     },
     {
-     "id": "38b1a308-3eb3-4890-829f-a26da58d6e13",
+     "id": "33a3dd9f-353f-4c1f-a9a1-c424f551561a",
      "date": "2026-06-25",
      "text": "Настройка отборов и условного оформления отчёта, тестирование",
      "confirmed": true,
-     "confirmed_at": "2026-11-24T19:47:37"
+     "confirmed_at": "2026-12-16T21:28:26"
     },
     {
-     "id": "fb97282f-6fb7-41e0-b446-6c43cac26589",
+     "id": "4e7820e7-c052-4ad0-b6a5-7311557be98b",
      "date": "2026-06-26",
      "text": "Подготовка описания отчёта, согласование с руководителем",
      "confirmed": true,
-     "confirmed_at": "2026-11-24T19:47:37"
+     "confirmed_at": "2026-12-16T21:28:26"
     }
    ],
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c"
   },
-  "created_at": "2026-11-24T10:47:37.451Z",
+  "created_at": "2026-12-16T12:28:26.736Z",
   "delivered": true
  }
 },
@@ -1256,14 +1443,14 @@
  "fields": {
   "type": "review.submitted",
   "data": {
-   "id": "149f36ec-b099-44cd-92f5-a533e0f7b388",
+   "id": "9811ef9a-b695-4460-9a56-2691d333ac6d",
    "text": "Андреев И. С. за время практики показал хорошую теоретическую подготовку, самостоятельно разработал отчёт на СКД и обмен данными с сайтом. Задания выполнял в срок, замечаний по дисциплине нет. Рекомендуемая оценка - «отлично».",
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000",
-   "supervisor": "4b56027d-e7f4-11f1-ba0f-010101010000",
-   "submitted_at": "2026-11-24T19:47:37",
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c",
+   "supervisor": "0358a6ef-f94c-11f1-ba16-dc567bcf432c",
+   "submitted_at": "2026-12-16T21:28:26",
    "recommended_grade": 5
   },
-  "created_at": "2026-11-24T10:47:37.532Z",
+  "created_at": "2026-12-16T12:28:26.812Z",
   "delivered": true
  }
 },
@@ -1273,15 +1460,15 @@
  "fields": {
   "type": "report.uploaded",
   "data": {
-   "id": "55675e87-babe-4d9f-be25-267e4b770845",
+   "id": "5c4c0a16-77a8-430c-992b-c25b962cb0d2",
    "size": 193,
-   "file_id": "55675e87-babe-4d9f-be25-267e4b770845",
+   "file_id": "5c4c0a16-77a8-430c-992b-c25b962cb0d2",
    "version": 1,
    "file_name": "Отчёт_по_практике_Андреев_v1.pdf",
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000",
-   "uploaded_at": "2026-11-24T19:47:42"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c",
+   "uploaded_at": "2026-12-16T21:28:32"
   },
-  "created_at": "2026-11-24T10:47:42.798Z",
+  "created_at": "2026-12-16T12:28:32.149Z",
   "delivered": true
  }
 },
@@ -1291,15 +1478,45 @@
  "fields": {
   "type": "report.uploaded",
   "data": {
-   "id": "9bb0ac93-3d46-4730-8fe4-58f87138c945",
+   "id": "a9ddb3e7-15bf-4517-a8f1-57aedc0ff08e",
    "size": 198,
-   "file_id": "9bb0ac93-3d46-4730-8fe4-58f87138c945",
+   "file_id": "a9ddb3e7-15bf-4517-a8f1-57aedc0ff08e",
    "version": 2,
    "file_name": "Отчёт_по_практике_Андреев_v2.pdf",
-   "assignment": "5146ad06-e7f4-11f1-ba0f-010101010000",
-   "uploaded_at": "2026-11-24T19:47:52"
+   "assignment": "099963b4-f94c-11f1-ba16-dc567bcf432c",
+   "uploaded_at": "2026-12-16T21:28:42"
   },
-  "created_at": "2026-11-24T10:47:52.864Z",
+  "created_at": "2026-12-16T12:28:42.497Z",
+  "delivered": true
+ }
+},
+{
+ "model": "portal.outboxevent",
+ "pk": 18,
+ "fields": {
+  "type": "application.created",
+  "data": {
+   "id": "daf24a85-b480-41f2-94d9-40169c34209d",
+   "kind": "own",
+   "place": null,
+   "comment": "Предприятие готово принять на практику, письмо-согласие прилагаю",
+   "company": {
+    "inn": "7536123456",
+    "name": "ООО «Забайкальские ИТ-системы»",
+    "unit": "Отдел внедрения 1С",
+    "address": "г. Чита, ул. Профсоюзная, 23",
+    "letter_file_id": "daf24a85-b480-41f2-94d9-40169c34209d",
+    "supervisor_name": "Николаев Павел Андреевич",
+    "letter_file_name": "Письмо-согласие ИТ-системы.pdf",
+    "supervisor_email": "nikolaev@example.com",
+    "supervisor_phone": "+79140012233",
+    "supervisor_position": "ведущий программист 1С"
+   },
+   "student": "0358a6e9-f94c-11f1-ba16-dc567bcf432c",
+   "practice": "0358a6e5-f94c-11f1-ba16-dc567bcf432c",
+   "created_at": "2026-12-16T21:29:18"
+  },
+  "created_at": "2026-12-16T12:29:18.156Z",
   "delivered": true
  }
 }

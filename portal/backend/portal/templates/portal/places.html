@@ -2,6 +2,12 @@
 {% block title %}Места практики{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Места практики</h1><div class="muted">Предприятия, с которыми кафедра организует практику вашей группы</div></div></div>
+<div class="card own-place">
+  <div><b>Нашли место практики сами?</b>
+    <div class="small muted">Если вы договорились с предприятием, которого нет в списке, предложите его кафедре. После проверки кафедра заведёт место в 1С и закрепит его за вами, повторно подавать заявку не нужно.</div>
+    {% if not can_own %}<div class="hint">{{ own_reason }}.</div>{% endif %}</div>
+  {% if can_own %}<a class="btn" href="{% url 'own_place' %}">Предложить своё место</a>{% else %}<span class="btn disabled">Предложить своё место</span>{% endif %}
+</div>
 <form class="card filters" method="get">
   <div class="field"><label for="org">Предприятие</label>
     <select name="org" id="org"><option value="">Все предприятия</option>
@@ -23,7 +29,7 @@
     </div>
   </div>
   {% empty %}
-  <div class="card empty">Подходящих мест не найдено.</div>
+  <div class="card empty">Подходящих мест не найдено.{% if can_own %} Нашли предприятие сами? <a href="{% url 'own_place' %}">Предложите своё место</a>.{% endif %}</div>
   {% endfor %}
 </div>
 {% endblock %}

@@ -14,7 +14,7 @@
     <nav class="nav">
       {% if is_student %}
         <a class="{% active 'dashboard' %}" href="{% url 'dashboard' %}">Моя практика</a>
-        <a class="{% active 'places' 'place_detail' %}" href="{% url 'places' %}">Места практики</a>
+        <a class="{% active 'places' 'place_detail' 'own_place' %}" href="{% url 'places' %}">Места практики</a>
         <a class="{% active 'applications' %}" href="{% url 'applications' %}">Мои заявки</a>
         <a class="{% active 'assignment' %}" href="{% url 'assignment' %}">Направление</a>
         <a class="{% active 'diary' %}" href="{% url 'diary' %}">Дневник</a>
@@ -37,5 +37,20 @@
   {% block content %}{% endblock %}
 </main>
 <footer class="foot">Организация практики студентов · данные синхронизируются с АРМ кафедры (1С:Предприятие)</footer>
+<script>
+  // файл больше 20 МБ не отправляем: сразу сообщение под полем выбора файла
+  document.addEventListener("change", function (e) {
+    var input = e.target;
+    if (input.type !== "file" || !input.files.length) return;
+    var hint = input.parentNode.querySelector(".file-size-error");
+    if (!hint) { hint = document.createElement("div"); hint.className = "hint bad file-size-error"; input.after(hint); }
+    if (input.files[0].size > 20 * 1024 * 1024) {
+      hint.textContent = "Файл больше 20 МБ - выберите файл меньшего размера";
+      input.value = "";
+    } else {
+      hint.textContent = "";
+    }
+  });
+</script>
 </body>
 </html>

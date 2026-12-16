@@ -98,11 +98,14 @@ dl.props dd { margin: 0; }
 
 form .field { margin-bottom: .9rem; }
 form label { display: block; font-weight: 600; margin-bottom: .3rem; font-size: .93rem; }
-input[type=text], input[type=password], input[type=date], select, textarea {
+input[type=text], input[type=password], input[type=email], input[type=date], select, textarea {
   width: 100%; padding: .55rem .7rem; border: 1px solid #cfd5e1; border-radius: 9px; font: inherit; background: #fff;
 }
 input:focus, select:focus, textarea:focus { outline: 2px solid #b8c9f5; border-color: var(--primary); }
 input[type=file] { font: inherit; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+.plain-steps { margin: 0 0 .6rem; padding-left: 1.2rem; }
+.plain-steps li { margin-bottom: .5rem; }
 .errorlist { list-style: none; padding: 0; margin: .3rem 0 0; color: var(--bad); font-size: .87rem; }
 .filters { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
 .filters .field { margin: 0; min-width: 240px; }
@@ -166,3 +169,6 @@ footer.foot { text-align: center; color: var(--muted); font-size: .8rem; padding
 .print-page .sign { display: flex; justify-content: space-between; margin-top: 2.5rem; }
 .no-print { margin-bottom: 1rem; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; }
 @media print { .no-print { display: none; } .print-page { padding: 0; } body { background: #fff; } }
+
+.own-place { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.25rem; }
+.own-place .btn { white-space: nowrap; }

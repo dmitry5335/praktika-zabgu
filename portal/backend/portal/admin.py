@@ -1,8 +1,12 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.models import Group as PermissionGroup
 
 from .models import (Application, Assignment, CompanySupervisor, Contract, DiaryEntry, Group, Organization,
                      OutboxEvent, Place, Practice, ReportVersion, Review, Student, UniversitySupervisor, User)
+
+
+admin.site.unregister(PermissionGroup)
 
 
 @admin.register(User)
@@ -58,8 +62,8 @@ class ContractAdmin(admin.ModelAdmin):
 
 @admin.register(Application)
 class ApplicationAdmin(admin.ModelAdmin):
-    list_display = ("student", "place", "status", "created_at")
-    list_filter = ("status",)
+    list_display = ("student", "status", "kind", "place", "company_name", "company_inn", "created_at")
+    list_filter = ("status", "kind")
 
 
 class DiaryInline(admin.TabularInline):

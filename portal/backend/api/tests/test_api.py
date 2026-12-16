@@ -256,6 +256,33 @@ class FilesTests(ApiTestCase):
         r = self.get(f"files/{c.ext_id}/")
         self.assertEqual(b"".join(r.streaming_content), b"scan")
 
+    def test_consent_letter_download(self):
+        app = Application.objects.create(student=Student.objects.get(user__username="andreev"),
+                                         practice=Place.objects.get(ext_id=U("place:ООО «Цифровые решения»")).practice,
+                                         kind="own", company_name="ООО «Тест»", company_inn="7536123456")
+        app.consent_letter.save("letter.pdf", ContentFile(b"%PDF-1.4 letter"), save=False)
+        app.consent_name = "Письмо-согласие.pdf"
+        app.save()
+        r = self.get(f"files/{app.id}/")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(b"".join(r.streaming_content), b"%PDF-1.4 letter")
+        self.assertIn("filename*=UTF-8''%D0%9F%D0%B8%D1%81%D1%8C%D0%BC%D0%BE", r["Content-Disposition"])
+
+    def test_own_application_decision_via_api(self):
+        app = Application.objects.create(student=Student.objects.get(user__username="andreev"),
+                                         practice=Place.objects.get(ext_id=U("place:ООО «Цифровые решения»")).practice,
+                                         kind="own", company_name="ООО «Цифровые решения»", company_inn="7536000001")
+        place = U("place:ООО «Цифровые решения»")
+        r = self.post("sync/applications/", {"items": [{"id": str(app.id), "status": "approved", "place": place}]})
+        self.assertEqual(r.status_code, 200, r.content)
+        app.refresh_from_db()
+        self.assertEqual((app.status, str(app.place.ext_id)), ("approved", place))
+        r = self.post("sync/places/", {"items": [{"id": place, "organization": U("org:ООО «Цифровые решения»"),
+                                                  "practice": U("practice:ПИ-23-2026"), "title": "X",
+                                                  "student": "11111111-2222-4333-8444-555555555555"}]})
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("student", r.json()["message"])
+
     def test_unknown_file_404_and_token(self):
         self.assertEqual(self.get("files/00000000-0000-4000-8000-000000000000/").status_code, 404)
         self.assertEqual(self.client.get("/api/v1/files/00000000-0000-4000-8000-000000000000/").status_code, 401)

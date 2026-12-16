@@ -20,14 +20,29 @@ def emit(type_, data):
 
 
 def emit_application_created(app):
-    return emit("application.created", {
+    data = {
         "id": str(app.id),
+        "kind": app.kind,
         "student": str(app.student.ext_id),
         "practice": str(app.practice.ext_id),
-        "place": str(app.place.ext_id),
+        "place": str(app.place.ext_id) if app.place_id else None,
         "comment": app.comment,
         "created_at": iso_dt(app.created_at),
-    })
+    }
+    if app.is_own:
+        data["company"] = {
+            "name": app.company_name,
+            "inn": app.company_inn,
+            "address": app.company_address,
+            "unit": app.company_unit,
+            "supervisor_name": app.supervisor_name,
+            "supervisor_position": app.supervisor_position,
+            "supervisor_phone": app.supervisor_phone,
+            "supervisor_email": app.supervisor_email,
+            "letter_file_id": str(app.id) if app.consent_letter else None,
+            "letter_file_name": app.consent_name if app.consent_letter else None,
+        }
+    return emit("application.created", data)
 
 
 def emit_application_withdrawn(app):

@@ -82,6 +82,7 @@ class PlaceIn(SyncItem):
     free_slots: int = Field(0, ge=0)
     supervisor: Optional[UUID] = None
     published: bool = True
+    student: Optional[UUID] = Field(None, description="студент, за которым закреплено место (своё предприятие)")
 
 
 class ContractIn(SyncItem):
@@ -97,6 +98,7 @@ class ApplicationDecisionIn(SyncItem):
     id: UUID = Field(..., description="UUID заявки на портале (ИдентификаторПортала в 1С)")
     status: ApplicationStatusCode
     reject_reason: str = ""
+    place: Optional[UUID] = Field(None, description="место 1С, заведённое по заявке на своё предприятие")
 
 
 class AssignmentIn(SyncItem):

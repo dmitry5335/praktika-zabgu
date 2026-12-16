@@ -59,9 +59,14 @@
         <a class="btn secondary small" href="{% url 'diary' %}">Дневник</a>
         <a class="btn secondary small" href="{% url 'report' %}">Отчёт</a></div>
     </div>
+    {% elif pending %}
+    <div class="card"><h2>Заявка на рассмотрении</h2>
+      <p><strong>{{ pending.target_org }}</strong><br>{{ pending.target_title }}{% if pending.is_own %} <span class="badge info">своё предприятие</span>{% endif %}</p>
+      <p class="muted">Кафедра рассматривает заявку{% if pending.is_own %}: проверяет предприятие и связывается с руководителем{% endif %}. Решение появится в разделе «Мои заявки», пока заявка на рассмотрении, её можно отозвать.</p>
+      <div class="actions"><a class="btn secondary" href="{% url 'applications' %}">Мои заявки</a></div></div>
     {% elif practice and practice.enrollment_open %}
-    <div class="card"><h2>Выбор места</h2><p class="muted">Выберите место в каталоге и подайте заявку - кафедра рассмотрит её в ближайшее время.</p>
-      <a class="btn" href="{% url 'places' %}">Перейти к местам практики</a></div>
+    <div class="card"><h2>Выбор места</h2><p class="muted">Выберите место в каталоге и подайте заявку - кафедра рассмотрит её в ближайшее время. Если вы сами нашли предприятие, предложите его: кафедра проверит его и заведёт место за вами.</p>
+      <div class="actions"><a class="btn" href="{% url 'places' %}">Перейти к местам практики</a>{% if can_own %}<a class="btn secondary" href="{% url 'own_place' %}">Предложить своё место</a>{% endif %}</div></div>
     {% endif %}
   </div>
 </div>
